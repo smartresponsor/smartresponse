@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e00f46310c64ddb6720783b4759d1592",
+    "content-hash": "5472f8356655bcd2d2a1992bc16f1d4a",
     "packages": [
         {
             "name": "accessing/access",
-            "version": "dev-fix/accessing-linux-psr4-20261128",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/accessing.git",
-                "reference": "317be5a2bf6defb7a27ba6c32b92c95370337a29"
+                "reference": "cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/317be5a2bf6defb7a27ba6c32b92c95370337a29",
-                "reference": "317be5a2bf6defb7a27ba6c32b92c95370337a29",
+                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab",
+                "reference": "cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab",
                 "shasum": ""
             },
             "require": {
@@ -174,7 +174,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Accessing process app",
-            "time": "2026-11-28T06:13:09+00:00"
+            "time": "2026-11-28T07:08:42+00:00"
         },
         {
             "name": "addressing/address",
@@ -1821,16 +1821,16 @@
         },
         {
             "name": "casing/case",
-            "version": "dev-fix/casing-host-contract-20261128",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/casing.git",
-                "reference": "cf82a358dc481680a224960ae6affe8926299b20"
+                "reference": "cd6fe1acd19479bca3a1e2389a0790879edb35dc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/casing/zipball/cf82a358dc481680a224960ae6affe8926299b20",
-                "reference": "cf82a358dc481680a224960ae6affe8926299b20",
+                "url": "https://api.github.com/repos/smartresponsor/casing/zipball/cd6fe1acd19479bca3a1e2389a0790879edb35dc",
+                "reference": "cd6fe1acd19479bca3a1e2389a0790879edb35dc",
                 "shasum": ""
             },
             "require": {
@@ -1904,7 +1904,7 @@
                 "proprietary"
             ],
             "description": "SmartResponsor case intake and lifecycle component",
-            "time": "2026-11-28T06:48:19+00:00"
+            "time": "2026-11-28T07:08:24+00:00"
         },
         {
             "name": "cataloging/catalog",
@@ -2206,12 +2206,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/collectioning.git",
-                "reference": "33502be7bcd67bf7bb59ba5d63157b34d8892709"
+                "reference": "275d0bb4e27114bb9123c3d136248dbbfaac931a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/collectioning/zipball/33502be7bcd67bf7bb59ba5d63157b34d8892709",
-                "reference": "33502be7bcd67bf7bb59ba5d63157b34d8892709",
+                "url": "https://api.github.com/repos/smartresponsor/collectioning/zipball/275d0bb4e27114bb9123c3d136248dbbfaac931a",
+                "reference": "275d0bb4e27114bb9123c3d136248dbbfaac931a",
                 "shasum": ""
             },
             "require": {
@@ -2292,7 +2292,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Symfony collection-query primitive for filtering, sorting, pagination, projection, counts and realtime collection invalidation.",
-            "time": "2026-10-03T23:46:06-05:00"
+            "time": "2026-11-27T20:27:23+00:00"
         },
         {
             "name": "composer/semver",
@@ -4781,16 +4781,16 @@
         },
         {
             "name": "facting/fact",
-            "version": "dev-fix/facting-accessing-contract-20261128",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/facting.git",
-                "reference": "078fc57b41cd8c150320fc664c30a7b6de0b2790"
+                "reference": "371f7e2d781db91563417e5613c0bf26417c3384"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/078fc57b41cd8c150320fc664c30a7b6de0b2790",
-                "reference": "078fc57b41cd8c150320fc664c30a7b6de0b2790",
+                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/371f7e2d781db91563417e5613c0bf26417c3384",
+                "reference": "371f7e2d781db91563417e5613c0bf26417c3384",
                 "shasum": ""
             },
             "require": {
@@ -4852,7 +4852,7 @@
                 "proprietary"
             ],
             "description": "Append-oriented auditable business fact ledger for SmartResponsor platform capabilities",
-            "time": "2026-11-28T06:42:46+00:00"
+            "time": "2026-11-28T07:08:31+00:00"
         },
         {
             "name": "failing/failure",
@@ -5320,16 +5320,16 @@
         },
         {
             "name": "interfacing/interface",
-            "version": "dev-fix/interfacing-mobile-layout-20261127",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/interfacing.git",
-                "reference": "242358809b430e9b2a56c0ed66dc85376850202a"
+                "reference": "aeb11b0f5bd32808237be59df831092c116c4697"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/interfacing/zipball/242358809b430e9b2a56c0ed66dc85376850202a",
-                "reference": "242358809b430e9b2a56c0ed66dc85376850202a",
+                "url": "https://api.github.com/repos/smartresponsor/interfacing/zipball/aeb11b0f5bd32808237be59df831092c116c4697",
+                "reference": "aeb11b0f5bd32808237be59df831092c116c4697",
                 "shasum": ""
             },
             "require": {
@@ -5474,7 +5474,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Interfacing Symfony package bundle",
-            "time": "2026-11-27T23:43:19-06:00"
+            "time": "2026-11-28T07:09:49+00:00"
         },
         {
             "name": "jean85/pretty-package-versions",
@@ -6319,16 +6319,16 @@
         },
         {
             "name": "managing/manage",
-            "version": "dev-fix/managing-admin-source-20261128",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/managing.git",
-                "reference": "5e03d61aebd7ed91f20a84d5d8e662a312a4c0dc"
+                "reference": "9e3c2fdecbdaef91555d51f920b812249a53e925"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/managing/zipball/5e03d61aebd7ed91f20a84d5d8e662a312a4c0dc",
-                "reference": "5e03d61aebd7ed91f20a84d5d8e662a312a4c0dc",
+                "url": "https://api.github.com/repos/smartresponsor/managing/zipball/9e3c2fdecbdaef91555d51f920b812249a53e925",
+                "reference": "9e3c2fdecbdaef91555d51f920b812249a53e925",
                 "shasum": ""
             },
             "require": {
@@ -6419,7 +6419,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Managing process app",
-            "time": "2026-11-28T06:25:06+00:00"
+            "time": "2026-11-28T07:10:46+00:00"
         },
         {
             "name": "messaging/message",
@@ -23293,20 +23293,8 @@
     ],
     "aliases": [
         {
-            "package": "accessing/access",
-            "version": "dev-fix/accessing-linux-psr4-20261128",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
             "package": "addressing/address",
             "version": "dev-fix/addressing-consolidated-acceptance-20261127",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "casing/case",
-            "version": "dev-fix/casing-host-contract-20261128",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
@@ -23323,26 +23311,8 @@
             "alias_normalized": "dev-master"
         },
         {
-            "package": "facting/fact",
-            "version": "dev-fix/facting-accessing-contract-20261128",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "interfacing/interface",
-            "version": "dev-fix/interfacing-mobile-layout-20261127",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
             "package": "locating/location",
             "version": "dev-env/locating-l2",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "managing/manage",
-            "version": "dev-fix/managing-admin-source-20261128",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
