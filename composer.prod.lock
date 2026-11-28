@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5472f8356655bcd2d2a1992bc16f1d4a",
+    "content-hash": "025886f6d713155af68f3574b8138c70",
     "packages": [
         {
             "name": "accessing/access",
@@ -1908,16 +1908,16 @@
         },
         {
             "name": "cataloging/catalog",
-            "version": "dev-feature/cataloging-post-merge-20260921-v2",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/cataloging.git",
-                "reference": "7b237f9033a722be90e1c94981a6290008cb4ad8"
+                "reference": "3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/cataloging/zipball/7b237f9033a722be90e1c94981a6290008cb4ad8",
-                "reference": "7b237f9033a722be90e1c94981a6290008cb4ad8",
+                "url": "https://api.github.com/repos/smartresponsor/cataloging/zipball/3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf",
+                "reference": "3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf",
                 "shasum": ""
             },
             "require": {
@@ -2198,7 +2198,7 @@
                 }
             ],
             "description": "Cataloging processing app",
-            "time": "2026-09-25T01:14:18+00:00"
+            "time": "2026-11-28T17:45:27+00:00"
         },
         {
             "name": "collectioning/collection",
@@ -11290,16 +11290,16 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/retailing.git",
-                "reference": "6497a12e6aaeb8724b57019b9e08d22ec66af033"
+                "reference": "f81a98e36d8adbfa6ab0737c052864d9b30b0f2e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/6497a12e6aaeb8724b57019b9e08d22ec66af033",
-                "reference": "6497a12e6aaeb8724b57019b9e08d22ec66af033",
+                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/f81a98e36d8adbfa6ab0737c052864d9b30b0f2e",
+                "reference": "f81a98e36d8adbfa6ab0737c052864d9b30b0f2e",
                 "shasum": ""
             },
             "require": {
-                "cataloging/catalog": "dev-feature/cataloging-post-merge-20260921-v2",
+                "cataloging/catalog": "dev-master",
                 "collectioning/collection": "dev-master",
                 "cruding/crud": "dev-master",
                 "doctrine/doctrine-bundle": "^3.2",
@@ -11384,7 +11384,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Retail marketplace product component",
-            "time": "2026-09-26T00:37:33+00:00"
+            "time": "2026-11-28T17:59:40+00:00"
         },
         {
             "name": "rolling/role",
@@ -11960,16 +11960,16 @@
         },
         {
             "name": "shipping/shipment",
-            "version": "dev-checkpoint/shipping-canonical-hardcut-20260818",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/shipping.git",
-                "reference": "953210a9e7e71be17d5cf32afcbdea7825c4980b"
+                "reference": "de1490b184af11089aacb468d9bddd058d3edf6a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/shipping/zipball/953210a9e7e71be17d5cf32afcbdea7825c4980b",
-                "reference": "953210a9e7e71be17d5cf32afcbdea7825c4980b",
+                "url": "https://api.github.com/repos/smartresponsor/shipping/zipball/de1490b184af11089aacb468d9bddd058d3edf6a",
+                "reference": "de1490b184af11089aacb468d9bddd058d3edf6a",
                 "shasum": ""
             },
             "require": {
@@ -12211,7 +12211,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Shipping process app",
-            "time": "2026-09-30T15:02:58+00:00"
+            "time": "2026-11-28T18:01:25+00:00"
         },
         {
             "name": "smartresponsor/withdrawing",
@@ -23299,12 +23299,6 @@
             "alias_normalized": "dev-master"
         },
         {
-            "package": "cataloging/catalog",
-            "version": "dev-feature/cataloging-post-merge-20260921-v2",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
             "package": "cruding/crud",
             "version": "dev-fix/cruding-tabling-contract-20261128",
             "alias": "dev-master",
@@ -23343,12 +23337,6 @@
         {
             "package": "projecting/project",
             "version": "dev-fix/projecting-host-di-20261127",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "shipping/shipment",
-            "version": "dev-checkpoint/shipping-canonical-hardcut-20260818",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
