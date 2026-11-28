@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9ffde3d82e303023149bb6f55607eab2",
+    "content-hash": "16ce9feafac4f93e83837540d4d8994f",
     "packages": [
         {
             "name": "accessing/access",
@@ -6424,16 +6424,16 @@
         },
         {
             "name": "messaging/message",
-            "version": "dev-integration/messaging-final-20260913",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/messaging.git",
-                "reference": "4fce0ef7d08e10134ad0ae2a1b21352b3b19fe32"
+                "reference": "1b200e8c1b1577afc5161bebf0f9cb5e2a820057"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/messaging/zipball/4fce0ef7d08e10134ad0ae2a1b21352b3b19fe32",
-                "reference": "4fce0ef7d08e10134ad0ae2a1b21352b3b19fe32",
+                "url": "https://api.github.com/repos/smartresponsor/messaging/zipball/1b200e8c1b1577afc5161bebf0f9cb5e2a820057",
+                "reference": "1b200e8c1b1577afc5161bebf0f9cb5e2a820057",
                 "shasum": ""
             },
             "require": {
@@ -6851,7 +6851,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Messaging process app",
-            "time": "2026-11-24T05:55:33+00:00"
+            "time": "2026-11-28T21:06:01+00:00"
         },
         {
             "name": "moneyphp/money",
@@ -23311,12 +23311,6 @@
         {
             "package": "locating/location",
             "version": "dev-env/locating-l2",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "messaging/message",
-            "version": "dev-integration/messaging-final-20260913",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
