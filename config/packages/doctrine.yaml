@@ -168,6 +168,12 @@ doctrine:
                         dir: '%kernel.project_dir%/vendor/paying/payment/src/Entity'
                         prefix: 'App\Paying\Entity'
                         alias: Paying
+                    Messaging:
+                        is_bundle: false
+                        type: attribute
+                        dir: '%kernel.project_dir%/vendor/messaging/message/src/Entity/Message'
+                        prefix: 'App\Messaging\Entity\Message'
+                        alias: Messaging
                     Projecting:
                         is_bundle: false
                         type: attribute
@@ -225,11 +231,6 @@ when@dev:
             entity_managers:
                 postgres:
                     mappings:
-                        Messaging:
-                            is_bundle: false
-                            type: attribute
-                            dir: '%kernel.project_dir%/../Messaging/src/Entity'
-                            prefix: 'App\Messaging\Entity\Message'
                         Notifying:
                             is_bundle: false
                             type: attribute
