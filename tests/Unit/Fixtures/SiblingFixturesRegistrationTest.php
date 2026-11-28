@@ -99,7 +99,6 @@ final class SiblingFixturesRegistrationTest extends TestCase
 
         foreach ([
             'App\\Analysing\\DataFixtures\\AnalyticsAnalysingDemoFixtures',
-            'App\\Billing\\DataFixtures\\BillingDemoFixtures',
             // Commissioning owns a deterministic fixture helper, not a Doctrine FixtureInterface implementation.
             // Exchanging now owns a deterministic helper outside Doctrine FixturesBundle registration.
             'App\\Localizing\\DataFixtures\\LocaleDemoFixtures',
@@ -109,6 +108,11 @@ final class SiblingFixturesRegistrationTest extends TestCase
             self::assertTrue($container->hasDefinition($fixtureClass), $fixtureClass);
         }
 
+        self::assertSame(
+            \Composer\InstalledVersions::isInstalled('billing/billing'),
+            $container->hasDefinition('App\\Billing\\DataFixtures\\BillingDemoFixtures'),
+            'Billing fixtures must follow the installed Composer contour.',
+        );
         self::assertFalse($container->hasDefinition('App\\Commissioning\\DataFixtures\\CommissioningDemoFixtures'));
         self::assertFalse($container->hasDefinition('App\\Exchanging\\DataFixtures\\ExchangeDemoFixtures'));
         self::assertFalse($container->hasDefinition('App\\Paging\\DataFixtures\\PagingDemoFixtures'));

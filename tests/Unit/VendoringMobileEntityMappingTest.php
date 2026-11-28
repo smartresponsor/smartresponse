@@ -15,8 +15,10 @@ use App\Vendoring\Entity\Vendor\VendorPayoutItemEntity;
 use App\Vendoring\Entity\Vendor\VendorProfileEntity;
 use App\Vendoring\Entity\Vendor\VendorTransactionEntity;
 use Doctrine\ORM\Mapping\Column;
+use Doctrine\ORM\Mapping\Index;
 use Doctrine\ORM\Mapping\JoinColumn;
 use Doctrine\ORM\Mapping\Table;
+use Doctrine\ORM\Mapping\UniqueConstraint;
 use PHPUnit\Framework\TestCase;
 
 final class VendoringMobileEntityMappingTest extends TestCase
@@ -90,7 +92,7 @@ final class VendoringMobileEntityMappingTest extends TestCase
         $this->assertTableUniqueConstraintMapped(VendorProfileEntity::class, 'uniq_vendor_profile_vendor_id');
         self::assertSame([], $this->tableMappingNames(VendorTransactionEntity::class, 'uniqueConstraints'));
 
-        $transactionMigration = file_get_contents(dirname(__DIR__, 3).'/Vendoring/migrations/MigrationPg/20260321_000001_create_vendor_transaction.sql');
+        $transactionMigration = file_get_contents($this->vendoringRoot().'/migrations/MigrationPg/20260321_000001_create_vendor_transaction.sql');
         self::assertIsString($transactionMigration);
         self::assertStringContainsString('uniq_vendor_transaction_vendor_order_project_nonnull', $transactionMigration);
         self::assertStringContainsString('uniq_vendor_transaction_vendor_order_nullproject', $transactionMigration);
@@ -161,12 +163,12 @@ final class VendoringMobileEntityMappingTest extends TestCase
      */
     private function tableMappingNames(string $entityClass, string $argumentName): array
     {
-        $attributes = (new \ReflectionClass($entityClass))->getAttributes(Table::class);
-        self::assertNotSame([], $attributes, $entityClass.' must declare ORM table mapping.');
-
-        $table = $attributes[0]->newInstance();
+        $reflection = new \ReflectionClass($entityClass);
+        self::assertNotSame([], $reflection->getAttributes(Table::class), $entityClass.' must declare ORM table mapping.');
+        $attributeClass = 'indexes' === $argumentName ? Index::class : UniqueConstraint::class;
         $names = [];
-        foreach ($table->{$argumentName} ?? [] as $mapping) {
+        foreach ($reflection->getAttributes($attributeClass) as $attribute) {
+            $mapping = $attribute->newInstance();
             self::assertIsString($mapping->name);
             $names[] = $mapping->name;
         }
@@ -196,9 +198,18 @@ final class VendoringMobileEntityMappingTest extends TestCase
         return $sql;
     }
 
+    private function vendoringRoot(): string
+    {
+        $root = \Composer\InstalledVersions::getInstallPath('vendoring/vendor');
+        self::assertIsString($root);
+        self::assertDirectoryExists($root);
+
+        return $root;
+    }
+
     public function testVendoringPayoutUsesObjectingSystemFieldsCanon(): void
     {
-        $vendoringRoot = dirname(__DIR__, 3).DIRECTORY_SEPARATOR.'Vendoring';
+        $vendoringRoot = $this->vendoringRoot();
         $appRoot = dirname(__DIR__, 2);
         $abstract = file_get_contents($vendoringRoot.'/src/Entity/Vendor/VendorAbstractEntity.php');
         self::assertIsString($abstract);
