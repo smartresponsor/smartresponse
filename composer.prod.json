@@ -260,7 +260,7 @@
     "carting/cart": "dev-master",
     "casing/case": "dev-master#cd6fe1acd19479bca3a1e2389a0790879edb35dc",
     "configuring/config": "dev-master",
-    "cruding/crud": "dev-fix/cruding-tabling-contract-20261128#f5145aef98f9a0cb37b14bb7a2f05587f86fc1ee as dev-master",
+    "cruding/crud": "dev-master#d6b8fa120b89714a9253a6d65c82cc90914f039f",
     "collectioning/collection": "dev-master#275d0bb4e27114bb9123c3d136248dbbfaac931a",
     "tabling/table": "dev-master",
     "currencing/currency": "dev-master",

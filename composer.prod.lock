@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a6f2a5b643edd26d74b9493a54a68bf5",
+    "content-hash": "f2e4f8d79a2dcd9ea675ffd24537ae25",
     "packages": [
         {
             "name": "accessing/access",
@@ -2424,16 +2424,16 @@
         },
         {
             "name": "cruding/crud",
-            "version": "dev-fix/cruding-tabling-contract-20261128",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/cruding.git",
-                "reference": "f5145aef98f9a0cb37b14bb7a2f05587f86fc1ee"
+                "reference": "d6b8fa120b89714a9253a6d65c82cc90914f039f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/cruding/zipball/f5145aef98f9a0cb37b14bb7a2f05587f86fc1ee",
-                "reference": "f5145aef98f9a0cb37b14bb7a2f05587f86fc1ee",
+                "url": "https://api.github.com/repos/smartresponsor/cruding/zipball/d6b8fa120b89714a9253a6d65c82cc90914f039f",
+                "reference": "d6b8fa120b89714a9253a6d65c82cc90914f039f",
                 "shasum": ""
             },
             "require": {
@@ -2441,6 +2441,7 @@
                 "doctrine/doctrine-bundle": "^3.2",
                 "doctrine/orm": "^3.0",
                 "failing/failure": "dev-master",
+                "nelmio/api-doc-bundle": "^5.0",
                 "php": "^8.4",
                 "symfony/config": "^8.1",
                 "symfony/dependency-injection": "^8.1",
@@ -2551,7 +2552,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Universal CRUD route processor bundle for Symfony host applications.",
-            "time": "2026-11-28T06:34:35+00:00"
+            "time": "2026-11-28T19:45:32+00:00"
         },
         {
             "name": "currencing/currency",
@@ -23296,12 +23297,6 @@
         {
             "package": "addressing/address",
             "version": "dev-fix/addressing-consolidated-acceptance-20261127",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "cruding/crud",
-            "version": "dev-fix/cruding-tabling-contract-20261128",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
