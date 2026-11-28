@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "025886f6d713155af68f3574b8138c70",
+    "content-hash": "a6f2a5b643edd26d74b9493a54a68bf5",
     "packages": [
         {
             "name": "accessing/access",
@@ -11290,12 +11290,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/retailing.git",
-                "reference": "f81a98e36d8adbfa6ab0737c052864d9b30b0f2e"
+                "reference": "b876a49a6434c94a232c4423fde0ad81f4c58abf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/f81a98e36d8adbfa6ab0737c052864d9b30b0f2e",
-                "reference": "f81a98e36d8adbfa6ab0737c052864d9b30b0f2e",
+                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/b876a49a6434c94a232c4423fde0ad81f4c58abf",
+                "reference": "b876a49a6434c94a232c4423fde0ad81f4c58abf",
                 "shasum": ""
             },
             "require": {
@@ -11306,6 +11306,7 @@
                 "doctrine/doctrine-migrations-bundle": "^4.0",
                 "doctrine/orm": "^3.3",
                 "easycorp/easyadmin-bundle": "^5.0",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
                 "locating/location": "dev-env/locating-l2",
                 "objecting/object": "dev-master",
@@ -11384,7 +11385,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Retail marketplace product component",
-            "time": "2026-11-28T17:59:40+00:00"
+            "time": "2026-11-28T19:27:02+00:00"
         },
         {
             "name": "rolling/role",
