@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f2e4f8d79a2dcd9ea675ffd24537ae25",
+    "content-hash": "c202a85c9f78a9b0973a2fcbb37b46ce",
     "packages": [
         {
             "name": "accessing/access",
@@ -8811,16 +8811,16 @@
         },
         {
             "name": "paying/payment",
-            "version": "dev-checkpoint/paying-release-audit-20260818",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/paying.git",
-                "reference": "69108f94c91961caaead33eff46c9a971db357b7"
+                "reference": "62eaca626e1ed057ac79a95d4d60cd263f9d2372"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/paying/zipball/69108f94c91961caaead33eff46c9a971db357b7",
-                "reference": "69108f94c91961caaead33eff46c9a971db357b7",
+                "url": "https://api.github.com/repos/smartresponsor/paying/zipball/62eaca626e1ed057ac79a95d4d60cd263f9d2372",
+                "reference": "62eaca626e1ed057ac79a95d4d60cd263f9d2372",
                 "shasum": ""
             },
             "require": {
@@ -9232,7 +9232,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Symfony payment component for payment lifecycle, providers, webhooks, reconciliation, and operational payment workflows.",
-            "time": "2026-09-30T04:39:19+00:00"
+            "time": "2026-11-28T20:18:46+00:00"
         },
         {
             "name": "php-http/discovery",
@@ -23321,12 +23321,6 @@
         {
             "package": "observabiliting/observability",
             "version": "dev-feat/canonical-observability",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "paying/payment",
-            "version": "dev-checkpoint/paying-release-audit-20260818",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },

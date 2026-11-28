@@ -284,7 +284,7 @@
     "searching/search": "dev-master",
     "shipping/shipment": "dev-master#de1490b184af11089aacb468d9bddd058d3edf6a",
     "stripe/stripe-php": "^19.3",
-    "paying/payment": "dev-checkpoint/paying-release-audit-20260818#69108f94c91961caaead33eff46c9a971db357b7 as dev-master",
+    "paying/payment": "dev-master#62eaca626e1ed057ac79a95d4d60cd263f9d2372",
     "doctrine/dbal": "^4.3",
     "doctrine/doctrine-bundle": "^3.2",
     "doctrine/doctrine-fixtures-bundle": "^4.3",
