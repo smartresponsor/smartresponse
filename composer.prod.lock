@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c202a85c9f78a9b0973a2fcbb37b46ce",
+    "content-hash": "9ffde3d82e303023149bb6f55607eab2",
     "packages": [
         {
             "name": "accessing/access",
@@ -9715,11 +9715,17 @@
         },
         {
             "name": "projecting/project",
-            "version": "dev-fix/projecting-host-di-20261127",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/projecting.git",
-                "reference": "cd4de712bf6f1216c3b00265f112401d15548851"
+                "reference": "54ddbc86acbfce57fa351258bc81bd0069a420d8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/smartresponsor/projecting/zipball/54ddbc86acbfce57fa351258bc81bd0069a420d8",
+                "reference": "54ddbc86acbfce57fa351258bc81bd0069a420d8",
+                "shasum": ""
             },
             "require": {
                 "collectioning/collection": "dev-master",
@@ -9770,6 +9776,7 @@
                 "symfony/panther": "^2.4",
                 "symfony/test-pack": "^1.2"
             },
+            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -9838,7 +9845,8 @@
             "license": [
                 "PolyForm-Noncommercial-1.0.0"
             ],
-            "description": "Projecting standalone Symfony application and reusable Symfony bundle"
+            "description": "Projecting standalone Symfony application and reusable Symfony bundle",
+            "time": "2026-11-28T20:29:49+00:00"
         },
         {
             "name": "promphp/prometheus_client_php",
@@ -23321,12 +23329,6 @@
         {
             "package": "observabiliting/observability",
             "version": "dev-feat/canonical-observability",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "projecting/project",
-            "version": "dev-fix/projecting-host-di-20261127",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
