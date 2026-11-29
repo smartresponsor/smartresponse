@@ -144,6 +144,11 @@ doctrine:
                         dir: '%kernel.project_dir%/vendor/retailing/retail/src/Entity'
                         prefix: 'App\Retailing\Entity'
                         alias: Retailing
+                    Stocking:
+                        is_bundle: false
+                        type: attribute
+                        dir: '%kernel.project_dir%/vendor/stocking/stock/src/Entity'
+                        prefix: 'App\Stocking\Entity'
                     Relating:
                         is_bundle: false
                         type: attribute

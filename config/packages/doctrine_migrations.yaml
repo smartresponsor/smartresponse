@@ -8,6 +8,7 @@ doctrine_migrations:
         'App\Addressing\Migrations': '%kernel.project_dir%/vendor/addressing/address/migrations'
         'App\Accessing\Migrations': '%kernel.project_dir%/vendor/accessing/access/migrations'
         'App\Retailing\Migrations': '%kernel.project_dir%/vendor/retailing/retail/migrations'
+        'App\Stocking\Migrations': '%kernel.project_dir%/vendor/stocking/stock/migrations'
         'App\Attaching\Migrations': '%kernel.project_dir%/vendor/attaching/attachment/migrations'
         'App\Carting\Migrations': '%kernel.project_dir%/vendor/carting/cart/migrations'
         'DoctrineMigrations\Currencing': '%kernel.project_dir%/vendor/currencing/currency/migrations'
