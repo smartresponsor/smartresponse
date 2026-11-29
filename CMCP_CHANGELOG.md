@@ -1,5 +1,11 @@
 # CMCP Orchestration Journal
 
+## 2026-11-28 — Locating canonical repin
+
+- Locating PR #29 merged to 968d2c87a85e0990bd2458f75adb831b971f1da4; exact tested tree 3ab8ad6936ea0623812c0ba980a124980c5797a2, signed candidate 0b8c32ca402308cd5559d45b8d1ddd02b3c674cc. Full configured Locating catalog 231/231, 1142 assertions, 1502 tracked files, 150/150 installed graph, 8/8 sibling pins. Historical recovery tracked in Locating #31 and durable batch #30; no universal historical parity or retirement claim.
+- Host parent 6667da05c0a87cb68eba1999e1e42148725f6910. Actual target-only canonical install: 0 installs, 1 update, 0 removals, 242 other versions/source/dist references unchanged, all 243 installed metadata entries match lock. Locating now dev-master#968d2c8, no candidate alias. Manifest SHA256 80ba40d8ef532189c024087ce4191f9c574a2ae9ddbe87bf629397d40263d97c; lock SHA256 f031277cbe2d30d1764248df28ba522ae094d68481c3820998d16394b5e6150a. Audit 0 advisories/0 abandoned. All 1502 Locating and 73 Retailing raw Git blobs match. Actual fresh-cache Host container lint, Retailing distance and Host 62/62, 443 assertions PASS, exit 0, 23 PHPUnit notices/3 deprecations. No overlay. Previous dependency files and payload preserved in Temp/host-paired-managing-locating-20261128/host-before-locating-canonical. CI/Docker deferred; no production deployment. Windows/Ubuntu canonical Locating primary synchronization and fresh coverage report remain separate.
+
+
 ## 2026-11-28 — Retailing canonical / Locating candidate paired installation
 
 - Exact Host parent 7b84887da8fe80709742a25aa686a8619b1726d7; Managing canonical eb1f799 unchanged. Retailing PR #14 merged to c2df7871e9675ae25889e76e9d346bf761658093, same tested tree as 99be269. Locating signed two-parent candidate 5c334807a5ca1e4d1a381a60618a94fd43247a12, PR #29 still draft. Explicit root candidate branch alias as dev-master, not a canonical Locating master pin.

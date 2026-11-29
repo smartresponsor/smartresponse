@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5a195a86b712decf1e44bfa0321d4ace",
+    "content-hash": "ad54dd001c89d77a86af1c193be3d6f0",
     "packages": [
         {
             "name": "accessing/access",
@@ -5966,16 +5966,16 @@
         },
         {
             "name": "locating/location",
-            "version": "dev-consolidation/locating-closure-20261128",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/locating.git",
-                "reference": "5c334807a5ca1e4d1a381a60618a94fd43247a12"
+                "reference": "968d2c87a85e0990bd2458f75adb831b971f1da4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/locating/zipball/5c334807a5ca1e4d1a381a60618a94fd43247a12",
-                "reference": "5c334807a5ca1e4d1a381a60618a94fd43247a12",
+                "url": "https://api.github.com/repos/smartresponsor/locating/zipball/968d2c87a85e0990bd2458f75adb831b971f1da4",
+                "reference": "968d2c87a85e0990bd2458f75adb831b971f1da4",
                 "shasum": ""
             },
             "require": {
@@ -6009,6 +6009,7 @@
                 "symfony/css-selector": "^8.1",
                 "symfony/panther": "^2.2"
             },
+            "default-branch": true,
             "type": "project",
             "extra": {
                 "smartresponsor-canon": {
@@ -6323,7 +6324,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Location Symfony-oriented application for normalization, validation, and geocoding workflows.",
-            "time": "2026-11-29T02:31:44+00:00"
+            "time": "2026-11-29T04:31:02+00:00"
         },
         {
             "name": "managing/manage",
@@ -23312,12 +23313,6 @@
         {
             "package": "addressing/address",
             "version": "dev-fix/addressing-consolidated-acceptance-20261127",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "locating/location",
-            "version": "dev-consolidation/locating-closure-20261128",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
