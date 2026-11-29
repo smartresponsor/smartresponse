@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6a8358546cb62161d2fd4e72383f4498",
+    "content-hash": "051c1b41210bae474697b2abd67b5a54",
     "packages": [
         {
             "name": "accessing/access",
@@ -19792,16 +19792,16 @@
         },
         {
             "name": "vendoring/vendor",
-            "version": "dev-validation/vendoring-windows-release-20261121",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/vendoring.git",
-                "reference": "a220b404284bbba227c58e884cfa9177d228154c"
+                "reference": "2b00ace398fdd34f4fd69dde021b8244f6432b51"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/vendoring/zipball/a220b404284bbba227c58e884cfa9177d228154c",
-                "reference": "a220b404284bbba227c58e884cfa9177d228154c",
+                "url": "https://api.github.com/repos/smartresponsor/vendoring/zipball/2b00ace398fdd34f4fd69dde021b8244f6432b51",
+                "reference": "2b00ace398fdd34f4fd69dde021b8244f6432b51",
                 "shasum": ""
             },
             "require": {
@@ -20386,7 +20386,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Vendoring process app",
-            "time": "2026-11-26T18:04:29+00:00"
+            "time": "2026-11-29T07:07:55+00:00"
         },
         {
             "name": "viewing/view",
@@ -23321,12 +23321,6 @@
         {
             "package": "addressing/address",
             "version": "dev-fix/addressing-consolidated-acceptance-20261127",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "vendoring/vendor",
-            "version": "dev-validation/vendoring-windows-release-20261121",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         }

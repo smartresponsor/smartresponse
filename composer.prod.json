@@ -249,7 +249,7 @@
   ],
   "require": {
     "php": "^8.4",
-    "vendoring/vendor": "dev-validation/vendoring-windows-release-20261121#a220b404284bbba227c58e884cfa9177d228154c as dev-master",
+    "vendoring/vendor": "dev-master#2b00ace398fdd34f4fd69dde021b8244f6432b51",
     "accessing/access": "dev-master#cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab",
     "addressing/address": "dev-fix/addressing-consolidated-acceptance-20261127#21773a3352e9fe73a23d3f12de74434c67e07f93 as dev-master",
     "administering/administration": "dev-master#da970a83cceebe5c37474e3fe9d97631947af265",
