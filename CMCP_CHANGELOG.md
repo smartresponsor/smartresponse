@@ -1,5 +1,12 @@
 # CMCP Orchestration Journal
 
+## 2026-11-28 — Retailing canonical / Locating candidate paired installation
+
+- Exact Host parent 7b84887da8fe80709742a25aa686a8619b1726d7; Managing canonical eb1f799 unchanged. Retailing PR #14 merged to c2df7871e9675ae25889e76e9d346bf761658093, same tested tree as 99be269. Locating signed two-parent candidate 5c334807a5ca1e4d1a381a60618a94fd43247a12, PR #29 still draft. Explicit root candidate branch alias as dev-master, not a canonical Locating master pin.
+- Target-only solver and actual Composer install: 0 installs, 2 updates, 0 removals, 241 other package versions/source/dist references unchanged, 243/243 installed metadata, 0 advisories/0 abandoned. Manifest SHA256 778a16a17c008762a279960e9af61950c751b4a215139fb7dbb68f73135e1862; lock SHA256 b4684e6223cfc404a88ed0186a2a9fe4681e25a17f74abba2332c6cf06f9fef5. Raw Git blobs verified Locating 1471/1471 and Retailing 73/73. Actual installed packages (no source overlay), fresh-cache container lint PASS, Host PHPUnit 62/62, 443 assertions, exit 0 (23 PHPUnit notices/3 deprecations), actual Retailing radius distance PASS. No live DB/provider calls.
+- Baseline manifest/lock, two vendor payloads and Composer metadata preserved at C:/Users/Admin/AppData/Local/Temp/host-paired-managing-locating-20261128/host-before-retail-locating. This is an integration candidate checkpoint, NOT canonical Locating admission or production deployment. Historical parity remains open (318 paths; existing parity map SHA256 1a0fe98c721e89de119c90d72f3ae1a319c20b78cd8244954799afdc9d0dbe05: 92 unique basename candidates, 14 multiple, 212 no basename; not evidence of semantic loss or equivalence). Retain exact master history and separate canonical gate. CI deferred; Ubuntu sync still outstanding.
+
+
 ## 2026-11-28 — Managing cold boot canonical repin
 
 - Managing PR #15 merged to eb1f7994897d36e028bc7a9176ee6c70c653ccf7, exact tested tree f02f3ac3678b57afae57f9c8cb50c1fd8468a70f. Managing unit overlay: 156 discovered, 151 passed, 5 skipped, 488 assertions. Baseline Host b8a240269417a4ef6abd9a0dd3da7052fd9fd22e.

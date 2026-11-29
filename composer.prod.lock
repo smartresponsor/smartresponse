@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "876f9b930fb833bccba3d3d1805724ca",
+    "content-hash": "5a195a86b712decf1e44bfa0321d4ace",
     "packages": [
         {
             "name": "accessing/access",
@@ -5966,16 +5966,16 @@
         },
         {
             "name": "locating/location",
-            "version": "dev-env/locating-l2",
+            "version": "dev-consolidation/locating-closure-20261128",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/locating.git",
-                "reference": "c5d5c98e8cf8d2d0b2df22922f3507d9dfdad4ea"
+                "reference": "5c334807a5ca1e4d1a381a60618a94fd43247a12"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/locating/zipball/c5d5c98e8cf8d2d0b2df22922f3507d9dfdad4ea",
-                "reference": "c5d5c98e8cf8d2d0b2df22922f3507d9dfdad4ea",
+                "url": "https://api.github.com/repos/smartresponsor/locating/zipball/5c334807a5ca1e4d1a381a60618a94fd43247a12",
+                "reference": "5c334807a5ca1e4d1a381a60618a94fd43247a12",
                 "shasum": ""
             },
             "require": {
@@ -5983,8 +5983,8 @@
                 "cruding/crud": "dev-master",
                 "easycorp/easyadmin-bundle": "^5.0",
                 "ext-json": "*",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
-                "navigating/navigation": "dev-master",
                 "objecting/object": "dev-master",
                 "php": "^8.4",
                 "symfony/config": "^8.1",
@@ -6004,9 +6004,11 @@
                 "gating/gate": "dev-master",
                 "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^10.5"
+                "phpunit/phpunit": "^10.5",
+                "symfony/browser-kit": "^8.1",
+                "symfony/css-selector": "^8.1",
+                "symfony/panther": "^2.2"
             },
-            "default-branch": true,
             "type": "project",
             "extra": {
                 "smartresponsor-canon": {
@@ -6171,6 +6173,10 @@
                 "test": [
                     "phpunit -c phpunit.xml.dist"
                 ],
+                "test:coverage": [
+                    "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
+                    "@php -d xdebug.mode=coverage vendor/bin/phpunit -c phpunit.xml.dist --path-coverage --coverage-text=var/coverage/summary.txt"
+                ],
                 "test:security:symfony": [
                     "phpunit -c phpunit.xml.dist --testsuite security"
                 ],
@@ -6309,14 +6315,15 @@
                 "quality": [
                     "@cs:check",
                     "@stan",
-                    "@test"
+                    "@test",
+                    "@gate"
                 ]
             },
             "license": [
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Location Symfony-oriented application for normalization, validation, and geocoding workflows.",
-            "time": "2026-09-25T14:47:59+00:00"
+            "time": "2026-11-29T02:31:44+00:00"
         },
         {
             "name": "managing/manage",
@@ -11299,12 +11306,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/retailing.git",
-                "reference": "b876a49a6434c94a232c4423fde0ad81f4c58abf"
+                "reference": "c2df7871e9675ae25889e76e9d346bf761658093"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/b876a49a6434c94a232c4423fde0ad81f4c58abf",
-                "reference": "b876a49a6434c94a232c4423fde0ad81f4c58abf",
+                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/c2df7871e9675ae25889e76e9d346bf761658093",
+                "reference": "c2df7871e9675ae25889e76e9d346bf761658093",
                 "shasum": ""
             },
             "require": {
@@ -11317,7 +11324,7 @@
                 "easycorp/easyadmin-bundle": "^5.0",
                 "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
-                "locating/location": "dev-env/locating-l2",
+                "locating/location": "dev-master || dev-env/locating-l2",
                 "objecting/object": "dev-master",
                 "php": "^8.4",
                 "pricing/price": "dev-master",
@@ -11394,7 +11401,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Retail marketplace product component",
-            "time": "2026-11-28T19:27:02+00:00"
+            "time": "2026-11-29T03:38:11+00:00"
         },
         {
             "name": "rolling/role",
@@ -23310,7 +23317,7 @@
         },
         {
             "package": "locating/location",
-            "version": "dev-env/locating-l2",
+            "version": "dev-consolidation/locating-closure-20261128",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         },
