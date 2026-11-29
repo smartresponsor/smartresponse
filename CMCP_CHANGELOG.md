@@ -1,5 +1,12 @@
 # CMCP Orchestration Journal
 
+## 2026-11-28 — Managing cold boot canonical repin
+
+- Managing PR #15 merged to eb1f7994897d36e028bc7a9176ee6c70c653ccf7, exact tested tree f02f3ac3678b57afae57f9c8cb50c1fd8468a70f. Managing unit overlay: 156 discovered, 151 passed, 5 skipped, 488 assertions. Baseline Host b8a240269417a4ef6abd9a0dd3da7052fd9fd22e.
+- Paired Locating/Managing candidate solve blocked only by Retailing dev-env/locating-l2 hard constraint. No -W or fabricated branch alias. Managing solved separately: 0 installs, 1 update, 0 removals, 242 unchanged package versions/source/dist references; 210 production+33 dev. Manifest SHA256 792fa59f86558c21f5ef4fa9ffe81000ca38edcf01348a4d8f5fb2b607eaaa29; lock SHA256 72b9f8374ec97fa3520b50a1080ee4b79aca3c1b4e2d8ec403a5e6e31c793063. Strict lock consistency validated with intentional commit-pin warnings; online audit 0 advisories/0 abandoned.
+- Actual install in non-live Host integration worktree: 0/1/0, all 243 installed metadata entries match lock. All 369 Managing files match raw canonical Git blobs, no normalization needed. Windows git archive comparison had EOL differences and was replaced with raw Git blob verification. Fresh-cache container lint and configured Host regression 62/62, 443 assertions, exit 0 (23 PHPUnit notices/3 deprecations). No PSR-4 overlay for final acceptance. Baseline target payload, Composer metadata and original manifest/lock preserved at C:/Users/Admin/AppData/Local/Temp/host-paired-managing-locating-20261128/host-before-managing. No database or production deployment. Locating remains c5d5c98; Retailing remains b876a49. Next coordinated Locating/Retailing gate, Ubuntu synchronization and canonical Host admission. CI deferred.
+
+
 ## 2026-10-11 — Addressing PostgreSQL runtime diagnosis
 
 - Executed existing allowlisted `tool/cmcp-schema-validate.ps1` through Windows Console MCP. The PHP/Symfony command reached Doctrine DBAL and failed with `SQLSTATE[08006] [7]`: connection refused to 127.0.0.1:5432 (exit 7). This proves command execution proceeds past bootstrap but does not establish complete host service compilation.

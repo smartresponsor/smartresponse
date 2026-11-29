@@ -272,7 +272,7 @@
     "interfacing/interface": "dev-master#aeb11b0f5bd32808237be59df831092c116c4697",
     "localizing/locale": "dev-master",
     "locating/location": "dev-env/locating-l2#c5d5c98e8cf8d2d0b2df22922f3507d9dfdad4ea as dev-master",
-    "managing/manage": "dev-master#9e3c2fdecbdaef91555d51f920b812249a53e925",
+    "managing/manage": "dev-master#eb1f7994897d36e028bc7a9176ee6c70c653ccf7",
     "messaging/message": "dev-master#1b200e8c1b1577afc5161bebf0f9cb5e2a820057",
     "navigating/navigation": "dev-master",
     "objecting/object": "dev-master",

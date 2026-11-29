@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "16ce9feafac4f93e83837540d4d8994f",
+    "content-hash": "876f9b930fb833bccba3d3d1805724ca",
     "packages": [
         {
             "name": "accessing/access",
@@ -6324,12 +6324,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/managing.git",
-                "reference": "9e3c2fdecbdaef91555d51f920b812249a53e925"
+                "reference": "eb1f7994897d36e028bc7a9176ee6c70c653ccf7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/managing/zipball/9e3c2fdecbdaef91555d51f920b812249a53e925",
-                "reference": "9e3c2fdecbdaef91555d51f920b812249a53e925",
+                "url": "https://api.github.com/repos/smartresponsor/managing/zipball/eb1f7994897d36e028bc7a9176ee6c70c653ccf7",
+                "reference": "eb1f7994897d36e028bc7a9176ee6c70c653ccf7",
                 "shasum": ""
             },
             "require": {
@@ -6420,7 +6420,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Managing process app",
-            "time": "2026-11-28T07:10:46+00:00"
+            "time": "2026-11-29T03:15:38+00:00"
         },
         {
             "name": "messaging/message",
