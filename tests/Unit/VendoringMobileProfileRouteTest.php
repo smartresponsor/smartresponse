@@ -59,11 +59,14 @@ final class VendoringMobileProfileRouteTest extends TestCase
     private function routes(): RouteCollection
     {
         $root = dirname(__DIR__, 2);
-        $loader = new YamlFileLoader(new FileLocator([$root, dirname($root)]));
+        $crudingRoot = \Composer\InstalledVersions::getInstallPath('cruding/crud');
+        self::assertIsString($crudingRoot);
+        self::assertDirectoryExists($crudingRoot);
+        $loader = new YamlFileLoader(new FileLocator($root));
         $routes = new RouteCollection();
 
         $routes->addCollection($loader->load($root.'/config/routes/00_vendoring_mobile.yaml'));
-        $routes->addCollection($loader->load(dirname($root).'/Cruding/config/routes/crud_api_crud.yaml'));
+        $routes->addCollection($loader->load($crudingRoot.'/config/routes/crud_api_crud.yaml'));
 
         return $routes;
     }
