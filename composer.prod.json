@@ -267,7 +267,7 @@
     "delivering/delivery": "dev-master",
     "domaining/domain": "dev-master",
     "resolving/resolve": "dev-master",
-    "facting/fact": "dev-master#371f7e2d781db91563417e5613c0bf26417c3384",
+    "facting/fact": "dev-master#dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
     "failing/failure": "dev-master",
     "interfacing/interface": "dev-master#aeb11b0f5bd32808237be59df831092c116c4697",
     "localizing/locale": "dev-master",

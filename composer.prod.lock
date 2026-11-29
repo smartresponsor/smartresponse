@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "051c1b41210bae474697b2abd67b5a54",
+    "content-hash": "7926039f2e28e5f46d2fea248d247584",
     "packages": [
         {
             "name": "accessing/access",
@@ -4786,12 +4786,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/facting.git",
-                "reference": "371f7e2d781db91563417e5613c0bf26417c3384"
+                "reference": "dfb95b4cb1dad099bde0a25186f9b3aeb79ce284"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/371f7e2d781db91563417e5613c0bf26417c3384",
-                "reference": "371f7e2d781db91563417e5613c0bf26417c3384",
+                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
+                "reference": "dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
                 "shasum": ""
             },
             "require": {
@@ -4839,6 +4839,9 @@
                 }
             },
             "autoload-dev": {
+                "classmap": [
+                    "app/Kernel.php"
+                ],
                 "psr-4": {
                     "App\\Test\\": "test/",
                     "App\\Tests\\": "tests/"
@@ -4853,7 +4856,7 @@
                 "proprietary"
             ],
             "description": "Append-oriented auditable business fact ledger for SmartResponsor platform capabilities",
-            "time": "2026-11-28T07:08:31+00:00"
+            "time": "2026-11-29T17:40:15+00:00"
         },
         {
             "name": "failing/failure",
