@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ad54dd001c89d77a86af1c193be3d6f0",
+    "content-hash": "6a8358546cb62161d2fd4e72383f4498",
     "packages": [
         {
             "name": "accessing/access",
@@ -7408,7 +7408,7 @@
         },
         {
             "name": "notifying/notification",
-            "version": "dev-release/notifying-20260817",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/smartresponsor/notifying.git",
@@ -7894,11 +7894,17 @@
         },
         {
             "name": "observabiliting/observability",
-            "version": "dev-feat/canonical-observability",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/observability.git",
                 "reference": "03e4fd7681b728dcfbe93add7978ca6de31bf5fc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/smartresponsor/observability/zipball/03e4fd7681b728dcfbe93add7978ca6de31bf5fc",
+                "reference": "03e4fd7681b728dcfbe93add7978ca6de31bf5fc",
+                "shasum": ""
             },
             "require": {
                 "administering/administration": "dev-master",
@@ -7941,6 +7947,7 @@
                 "symfony/panther": "^2.2",
                 "symfony/test-pack": "^1.2"
             },
+            "default-branch": true,
             "type": "symfony-bundle",
             "extra": {
                 "symfony": {
@@ -8003,7 +8010,8 @@
             "license": [
                 "PolyForm-Noncommercial-1.0.0"
             ],
-            "description": "Symfony observability instrumentation, telemetry collection, correlation, and diagnostics component."
+            "description": "Symfony observability instrumentation, telemetry collection, correlation, and diagnostics component.",
+            "time": "2026-09-30T03:57:44+00:00"
         },
         {
             "name": "open-telemetry/api",
@@ -20487,7 +20495,7 @@
         },
         {
             "name": "walleting/wallet",
-            "version": "dev-task/walleting-ledger-foundation",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/walleting.git",
@@ -23317,26 +23325,8 @@
             "alias_normalized": "dev-master"
         },
         {
-            "package": "notifying/notification",
-            "version": "dev-release/notifying-20260817",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "observabiliting/observability",
-            "version": "dev-feat/canonical-observability",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
             "package": "vendoring/vendor",
             "version": "dev-validation/vendoring-windows-release-20261121",
-            "alias": "dev-master",
-            "alias_normalized": "dev-master"
-        },
-        {
-            "package": "walleting/wallet",
-            "version": "dev-task/walleting-ledger-foundation",
             "alias": "dev-master",
             "alias_normalized": "dev-master"
         }
