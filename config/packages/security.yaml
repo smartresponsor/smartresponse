@@ -10,7 +10,7 @@ security:
                 users: { }
         accessing_account_provider:
             entity:
-                class: App\Accessing\Entity\AccessEntity
+                class: App\Accessing\Entity\Access\AccessEntity
                 property: email
 
     role_hierarchy:
@@ -61,6 +61,11 @@ security:
 
     # Note: Only the first matching rule is applied
     access_control:
+        # Reserve administrative Messaging paths even if a generic page route wins matching.
+        - { path: '^/admin(?:/[^/]+)*/messaging(?:/|$)', allow_if: 'false' }
+        # The generated administrative projection exposes message content outside scoped ACL.
+        # Deny every dashboard/action of this controller until separately qualified.
+        - { attributes: { _controller: '^App\\Managing\\Controller\\Crud\\Generated\\ManageMessagingCrudController(?:::|$)' }, allow_if: 'false' }
         # Public/system
         - { path: ^/$, roles: PUBLIC_ACCESS }
         - { path: ^/health$, roles: PUBLIC_ACCESS }

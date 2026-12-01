@@ -200,46 +200,91 @@
       "type": "vcs",
       "url": "https://github.com/smartresponsor/gating.git",
       "no-api": true
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/pricing.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/stocking.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/streaming.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/withdrawing.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/discovering.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/faceting.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/observability.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/agentizing.git",
+      "type": "vcs"
+    },
+    {
+      "no-api": true,
+      "url": "git@github.com:smartresponsor/projecting.git",
+      "type": "vcs"
     }
   ],
   "require": {
     "php": "^8.4",
-    "vendoring/vendor": "dev-master#c6a39143fc4a5e46d6fb8872383a01a284b0fabe",
-    "accessing/access": "dev-master",
-    "addressing/address": "dev-master",
-    "administering/administration": "dev-master",
-    "analysing/analytics": "dev-master",
+    "vendoring/vendor": "dev-master#2b00ace398fdd34f4fd69dde021b8244f6432b51",
+    "accessing/access": "dev-master#cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab",
+    "addressing/address": "dev-fix/addressing-consolidated-acceptance-20261127#21773a3352e9fe73a23d3f12de74434c67e07f93 as dev-master",
+    "administering/administration": "dev-master#da970a83cceebe5c37474e3fe9d97631947af265",
+    "analysing/analytics": "dev-master#7f1dc110fd97b2825016bf201fa05169cef858ad",
     "applicating/application": "dev-master",
-    "attaching/attachment": "dev-master#bfdcc769bb389fa9b2a25cdc91e306925df6fc78",
-    "cataloging/catalog": "dev-feature/cataloging-post-merge-20260921-v2 as dev-master",
+    "attaching/attachment": "dev-master#a273ee52b779f1ee18bd9a278362b2457e3d8b7a",
+    "cataloging/catalog": "dev-master#3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf",
     "carting/cart": "dev-master",
-    "casing/case": "dev-master",
+    "casing/case": "dev-master#cd6fe1acd19479bca3a1e2389a0790879edb35dc",
     "configuring/config": "dev-master",
-    "cruding/crud": "dev-master#1c291877721e7db57be69e5f9577534b023c279c",
-    "collectioning/collection": "dev-master",
+    "cruding/crud": "dev-master#d6b8fa120b89714a9253a6d65c82cc90914f039f",
+    "collectioning/collection": "dev-master#275d0bb4e27114bb9123c3d136248dbbfaac931a",
     "tabling/table": "dev-master",
     "currencing/currency": "dev-master",
     "delivering/delivery": "dev-master",
     "domaining/domain": "dev-master",
     "resolving/resolve": "dev-master",
-    "facting/fact": "dev-master",
+    "facting/fact": "dev-master#dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
     "failing/failure": "dev-master",
-    "interfacing/interface": "dev-master",
+    "interfacing/interface": "dev-master#aeb11b0f5bd32808237be59df831092c116c4697",
     "localizing/locale": "dev-master",
-    "locating/location": "dev-env/locating-l2 as dev-master",
-    "managing/manage": "dev-master",
-    "messaging/message": "dev-master",
+    "locating/location": "dev-master#968d2c87a85e0990bd2458f75adb831b971f1da4",
+    "managing/manage": "dev-master#eb1f7994897d36e028bc7a9176ee6c70c653ccf7",
+    "messaging/message": "dev-master#af9962b32afceba63e5a8a34a91a5a526e21c2dc",
     "navigating/navigation": "dev-master",
     "objecting/object": "dev-master",
     "ordering/order": "dev-master",
     "paging/page": "dev-master",
     "relating/relation": "dev-master",
-    "retailing/retail": "dev-master",
+    "retailing/retail": "dev-master#c2df7871e9675ae25889e76e9d346bf761658093",
     "rolling/role": "dev-master",
     "searching/search": "dev-master",
-    "shipping/shipment": "dev-checkpoint/shipping-canonical-hardcut-20260818 as dev-master",
+    "shipping/shipment": "dev-master#de1490b184af11089aacb468d9bddd058d3edf6a",
     "stripe/stripe-php": "^19.3",
-    "paying/payment": "dev-checkpoint/paying-release-audit-20260818 as dev-master",
+    "paying/payment": "dev-master#62eaca626e1ed057ac79a95d4d60cd263f9d2372",
     "doctrine/dbal": "^4.3",
     "doctrine/doctrine-bundle": "^3.2",
     "doctrine/doctrine-fixtures-bundle": "^4.3",
@@ -281,9 +326,16 @@
     "symfonycasts/verify-email-bundle": "^1.18",
     "twig/extra-bundle": "^3.0",
     "twig/html-extra": "^3.24",
-    "viewing/view": "dev-master",
-    "notifying/notification": "dev-master",
-    "walleting/wallet": "dev-master"
+    "viewing/view": "dev-master#e671ad8433fefe9169848efb705f9f97302a70e2",
+    "notifying/notification": "dev-master#3133f02d6e336799d6fff102ea814872ff173139",
+    "walleting/wallet": "dev-master#98be853e82cad933d3756fe5e6ab5d9d5a35e3aa",
+    "streaming/stream": "dev-master#5cbf34483fbdbee629b3fc51ab4ead93a045b6cf",
+    "smartresponsor/withdrawing": "dev-master#f22c02f449b530ae22baab8664e18d0b50fe587c",
+    "discovering/discovery": "dev-master#0ff66ca86d6383f285ef11d2e73ecd6b602ae74d",
+    "faceting/facet": "dev-master#a8adc767710b324211808a21005fe0e639b7a0ae",
+    "observabiliting/observability": "dev-master#03e4fd7681b728dcfbe93add7978ca6de31bf5fc",
+    "agentizing/agentic": "dev-master#77d0c34785d5abe995bfba1432f408b7ab0e62c1",
+    "projecting/project": "dev-master#54ddbc86acbfce57fa351258bc81bd0069a420d8"
   },
   "require-dev": {
     "friendsofphp/php-cs-fixer": ">=3.95 <4.0",

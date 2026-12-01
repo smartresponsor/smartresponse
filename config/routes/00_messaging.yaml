@@ -1,0 +1,8 @@
+# Restricted Host admission; explicit qualified read controllers only.
+# Load before generic Cruding routes.
+messaging_admitted_message_collection:
+    resource: '../../vendor/messaging/message/src/Controller/Message/MessageApiListController.php'
+    type: attribute
+messaging_admitted_message_resource:
+    resource: '../../vendor/messaging/message/src/Controller/Message/MessageApiGetController.php'
+    type: attribute
