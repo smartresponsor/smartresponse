@@ -192,27 +192,46 @@ The existing artifact has a separately installed vendor tree (243 entries includ
 development packages), not the target deduplicated production-only layout.
 Do not dismantle this working restricted release during development restoration.
 
-The canonical Ubuntu App checkout is based on 717d70d with local integration changes.
-The owner-native development runtime is active on port 8000 (ENG-28): actual GET /
-200, X-Viewing-Rendered=1, and unauthenticated GET /api/message 401. Persistent
-PostgreSQL 16 on port 55432 was initialized and 21 navigation menus imported.
-The owner cache isolation fix is applied to canonical source and took effect without
-restarting PHP. The old Nginx candidate on port 18080 is not the development runtime.
-Facting PR 24 is merged at `0500538beaea2ba19f227fcba6b1b4b746478789`;
-the exact standalone lock suite passed 71 tests / 345 assertions. Host production
-Composer lock was refreshed for Facting alone; no other package references changed.
-Production candidate installation and runtime qualification remain outstanding.
-Development Composer lock refresh requires reconciliation of the renamed Anchoring SDK
-and other current canonical path-package metadata. Do not publish unrelated dirty
-component snapshots as an accepted production graph.
-Browser acceptance (desktop Chromium): `/` and `/catalog/` rendered HTML with
-provider initialization, 467 parsed CSS rules and no JS exceptions; `/access/signin`
-rendered HTML/CSS. `/vendor/`, `/interfacing/crud/explorer`, `/interfacing` and `/app`
-returned 404. Restore the intended owner route contract, not unrestricted imports.
-Facting standalone audit has 111 pre-existing advisories; Host development lock
-has 51 advisories. The scoped Host production lock audit reported no advisories;
-repeat against the final qualified artifact. CI startup failure is not CI PASS.
-Remaining: close the development metadata and route-admission gaps, qualify additional
-local infrastructure, SQLite and review persistence, and authenticated interactions.
-Then qualify full production and dependency storage. Do not create a new release
-for each local development fix.
+The canonical Ubuntu App checkout is based on signed commit 92d4a57, with a reviewed
+local production lock and historical migration adoption delta. Owner-native development
+is active on port 8000; isolated persistent PostgreSQL 16 on port 55432 and private
+cache custody remain the development contract.
+
+Facting, Attaching, Ordering, Retailing and Currencing source fixes have been accepted
+into their masters. The production lock pins their accepted references. GitHub CI is
+not a source-acceptance gate for the current ENG-28 wave by owner instruction; local
+qualification remains mandatory, and failed or unavailable CI is not CI PASS.
+
+The master-pinned qualification worktree (wave 14) installed 210 production packages,
+zero development packages, no package symlinks and no duplicate Kernel warning. The
+normal production migration configuration executed 128 migrations / 2425 SQL queries
+against disposable PostgreSQL 16. Historical Cataloging and Navigating Host migrations
+now adopt their component-owned schemas without obsolete index SQL and cannot
+automatically drop adopted tables on rollback. Durable adoption regression: 10 tests,
+12 assertions PASS. This is not a production database adoption receipt.
+
+Private Nginx/PHP-FPM acceptance on the migrated fixture: root, catalogs, vendor index,
+legacy vendor redirect and sign-in HTML 200; shell routes execute 12 JS modules,
+load three stylesheets, parse 465 CSS rules, initialize providers and render complete
+DOM without page errors or failed local assets. Anonymous message API 401, generic
+Messaging web routes and nested PHP execution 404 as intended. Explorer remains 404;
+authenticated interactions and final www-data identity are not qualified.
+
+ORM schema coverage is a separate gate: 404 mapped entities, 147 missing tables
+(Messaging 127, Localizing 7, Paying 5, Projecting 5, Facting 3), 24 missing columns,
+586 proposed SQL statements. Never execute the automatic schema update: it proposes
+85 DROP TABLE statements. Messaging migrations are dev-only in current Host config;
+isolated registration rehearsal fails in Version20261001151500MessageEntitySchemaAlignment
+because message_message is absent. Do not simply enable these migrations in production.
+Reconcile component-owned schema, migration registration and existing-data adoption
+before promoting the full release.
+
+Development Composer lock refresh still requires reconciliation of the renamed
+Anchoring SDK and canonical path-package metadata. Facting standalone and Host dev
+locks have previously reported advisories; production security audit must be repeated
+for the final artifact. Remaining: component migration coverage, reviewed additive
+schema remediation, existing production database adoption, Explorer/Application route
+ownership, authenticated browser acceptance, final runtime identity, immutable release
+and atomic rollback-capable Nginx promotion. The private qualification worktree is not
+an immutable published release. Do not change the restricted production ingress or
+create a release for every local development fix.

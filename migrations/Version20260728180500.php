@@ -16,6 +16,35 @@ final class Version20260728180500 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // Cataloging owns its entity-first baseline. In Host composition its
+        // namespace can execute before this historical bootstrap.
+        $flatCatalog = $schema->hasTable('catalog') && $schema->getTable('catalog')->hasColumn('code');
+        $flatCategory = $schema->hasTable('category') && $schema->getTable('category')->hasColumn('category_slug');
+
+        if ($flatCatalog || $flatCategory) {
+            $this->abortIf(!$flatCatalog || !$flatCategory, 'Incomplete Cataloging physical-column transition.');
+
+            $required = [
+                'catalog' => ['id', 'code', 'uuid', 'slug', 'tenant', 'name', 'purpose'],
+                'category' => ['id', 'category_slug', 'uuid', 'catalog_id', 'parent_id', 'path', 'depth', 'tenant', 'workflow_state'],
+                'category_projection' => ['id', 'slug', 'name_entity', 'parent_id', 'path', 'locale', 'tenant', 'workflow_state', 'published', 'published_at', 'updated_at'],
+            ];
+            foreach ($required as $table => $columns) {
+                $this->abortIf(!$schema->hasTable($table), sprintf('Cataloging adoption requires %s.', $table));
+                foreach ($columns as $column) {
+                    $this->abortIf(!$schema->getTable($table)->hasColumn($column), sprintf('Cataloging adoption requires %s.%s.', $table, $column));
+                }
+            }
+            $this->abortIf($schema->getTable('catalog')->hasColumn('object_code'), 'Ambiguous Cataloging code columns.');
+
+            $category = $schema->getTable('category');
+            // The component flatten migration may still own a pending identity-column transition.
+            $this->abortIf($category->hasColumn('slug') === $category->hasColumn('object_slug'), 'Missing or ambiguous Cataloging category identity slug.');
+
+            // Never recreate legacy indexes or mutate component-owned tables.
+            return;
+        }
+
         $this->addSql('CREATE EXTENSION IF NOT EXISTS ltree');
         $this->addSql("CREATE TABLE IF NOT EXISTS catalog (id SERIAL PRIMARY KEY, object_code VARCHAR(190) DEFAULT NULL, object_active BOOLEAN NOT NULL DEFAULT TRUE, object_enabled BOOLEAN NOT NULL DEFAULT TRUE, object_status VARCHAR(64) DEFAULT NULL, object_created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, object_modified_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, object_created_by VARCHAR(190) DEFAULT NULL, object_modified_by VARCHAR(190) DEFAULT NULL, name VARCHAR(160) NOT NULL, purpose VARCHAR(48) NOT NULL, tenant VARCHAR(64) NOT NULL DEFAULT 'default')");
         $this->addSql('CREATE UNIQUE INDEX IF NOT EXISTS uniq_catalog_tenant_code ON catalog (tenant, object_code)');
@@ -34,8 +63,6 @@ final class Version20260728180500 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE IF EXISTS category_projection');
-        $this->addSql('DROP TABLE IF EXISTS category');
-        $this->addSql('DROP TABLE IF EXISTS catalog');
+        $this->throwIrreversibleMigrationException('Cataloging tables may be adopted from the component baseline; automatic rollback cannot establish ownership.');
     }
 }

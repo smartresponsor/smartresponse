@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9736620a80d9ff8595c7b2b8014a58ea",
+    "content-hash": "8807ffb9ac27ffba1af0c2a46d96a88d",
     "packages": [
         {
             "name": "accessing/access",
@@ -1549,12 +1549,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/attaching.git",
-                "reference": "a273ee52b779f1ee18bd9a278362b2457e3d8b7a"
+                "reference": "578728fb92875d3b8560439170113ef8261b12f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/attaching/zipball/a273ee52b779f1ee18bd9a278362b2457e3d8b7a",
-                "reference": "a273ee52b779f1ee18bd9a278362b2457e3d8b7a",
+                "url": "https://api.github.com/repos/smartresponsor/attaching/zipball/578728fb92875d3b8560439170113ef8261b12f3",
+                "reference": "578728fb92875d3b8560439170113ef8261b12f3",
                 "shasum": ""
             },
             "require": {
@@ -1604,11 +1604,13 @@
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
-                    "App\\": "app/",
                     "App\\Attaching\\": "src/"
                 }
             },
             "autoload-dev": {
+                "classmap": [
+                    "app/Kernel.php"
+                ],
                 "psr-4": {
                     "App\\Attaching\\Tests\\": "tests/"
                 }
@@ -1648,7 +1650,7 @@
                 "proprietary"
             ],
             "description": "Attaching process app",
-            "time": "2026-10-12T20:45:28+00:00"
+            "time": "2026-12-01T05:34:53+00:00"
         },
         {
             "name": "brick/math",
@@ -2560,12 +2562,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/currencing.git",
-                "reference": "e4db8025bb2bfc701babe783c41e43397b866e3f"
+                "reference": "970148afe93d6e4962005e6b676cce8a1d4a7204"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/currencing/zipball/e4db8025bb2bfc701babe783c41e43397b866e3f",
-                "reference": "e4db8025bb2bfc701babe783c41e43397b866e3f",
+                "url": "https://api.github.com/repos/smartresponsor/currencing/zipball/970148afe93d6e4962005e6b676cce8a1d4a7204",
+                "reference": "970148afe93d6e4962005e6b676cce8a1d4a7204",
                 "shasum": ""
             },
             "require": {
@@ -2680,7 +2682,7 @@
                 "proprietary"
             ],
             "description": "Currencing process app",
-            "time": "2026-09-14T14:49:32+00:00"
+            "time": "2026-12-01T05:57:00+00:00"
         },
         {
             "name": "delivering/delivery",
@@ -8486,12 +8488,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/ordering.git",
-                "reference": "732d66cbfbb37985466b923d8db1f69ac40c15cb"
+                "reference": "e9c3164ea6c53102f00f5a0da631cb7550f04f76"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/ordering/zipball/732d66cbfbb37985466b923d8db1f69ac40c15cb",
-                "reference": "732d66cbfbb37985466b923d8db1f69ac40c15cb",
+                "url": "https://api.github.com/repos/smartresponsor/ordering/zipball/e9c3164ea6c53102f00f5a0da631cb7550f04f76",
+                "reference": "e9c3164ea6c53102f00f5a0da631cb7550f04f76",
                 "shasum": ""
             },
             "require": {
@@ -8619,7 +8621,7 @@
                 "proprietary"
             ],
             "description": "Symfony ordering component for order lifecycle, pricing, fulfillment, refunds, and operational processing.",
-            "time": "2026-09-21T01:07:00+00:00"
+            "time": "2026-12-01T05:45:31+00:00"
         },
         {
             "name": "paging/page",
@@ -11353,12 +11355,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/retailing.git",
-                "reference": "c2df7871e9675ae25889e76e9d346bf761658093"
+                "reference": "1016228e0a38597770560d725cf0dbdb79ff1cad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/c2df7871e9675ae25889e76e9d346bf761658093",
-                "reference": "c2df7871e9675ae25889e76e9d346bf761658093",
+                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/1016228e0a38597770560d725cf0dbdb79ff1cad",
+                "reference": "1016228e0a38597770560d725cf0dbdb79ff1cad",
                 "shasum": ""
             },
             "require": {
@@ -11448,7 +11450,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Retail marketplace product component",
-            "time": "2026-11-29T03:38:11+00:00"
+            "time": "2026-12-01T05:45:37+00:00"
         },
         {
             "name": "rolling/role",
