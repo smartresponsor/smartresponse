@@ -192,46 +192,61 @@ The existing artifact has a separately installed vendor tree (243 entries includ
 development packages), not the target deduplicated production-only layout.
 Do not dismantle this working restricted release during development restoration.
 
-The canonical Ubuntu App checkout is based on signed commit 92d4a57, with a reviewed
-local production lock and historical migration adoption delta. Owner-native development
-is active on port 8000; isolated persistent PostgreSQL 16 on port 55432 and private
-cache custody remain the development contract.
+The canonical Ubuntu App checkout is based on owner-signed commit 85f30cd.
+Owner-native development remains on port 8000, with persistent PostgreSQL 16 on
+55432 and private cache custody. The reviewed production lock now also pins
+Retailing master 29dff9bea5110ab47dff234b2c4a8e049ea7dd0a.
 
-Facting, Attaching, Ordering, Retailing and Currencing source fixes have been accepted
-into their masters. The production lock pins their accepted references. GitHub CI is
-not a source-acceptance gate for the current ENG-28 wave by owner instruction; local
-qualification remains mandatory, and failed or unavailable CI is not CI PASS.
+Facting, Attaching, Ordering, Retailing and Currencing source fixes are accepted
+into their masters. GitHub CI is not a source-acceptance gate for this ENG-28
+track by owner instruction; local qualification remains mandatory.
 
-The master-pinned qualification worktree (wave 14) installed 210 production packages,
-zero development packages, no package symlinks and no duplicate Kernel warning. The
-normal production migration configuration executed 128 migrations / 2425 SQL queries
-against disposable PostgreSQL 16. Historical Cataloging and Navigating Host migrations
-now adopt their component-owned schemas without obsolete index SQL and cannot
-automatically drop adopted tables on rollback. Durable adoption regression: 10 tests,
-12 assertions PASS. This is not a production database adoption receipt.
+The master-pinned production graph installs 210 production packages, zero dev
+packages and no package symlinks or duplicate Kernel warning. The historical
+production migration configuration executed 128 migrations / 2425 SQL queries
+on disposable PostgreSQL 16, but did not produce complete ORM coverage. The
+historical adoption regression passed 10 tests / 12 assertions. Messaging
+migration registration and other component migration coverage remain separate
+remediation tracks. Never fabricate migration receipts.
 
-Private Nginx/PHP-FPM acceptance on the migrated fixture: root, catalogs, vendor index,
-legacy vendor redirect and sign-in HTML 200; shell routes execute 12 JS modules,
-load three stylesheets, parse 465 CSS rules, initialize providers and render complete
-DOM without page errors or failed local assets. Anonymous message API 401, generic
-Messaging web routes and nested PHP execution 404 as intended. Explorer remains 404;
-authenticated interactions and final www-data identity are not qualified.
+The owner authorized schema update. On an isolated migrated fixture, force
+update failed on Projecting's project_status_idx collision (legacy project
+versus ORM project_project). On a new disposable database, the final installed
+graph executed 1201 schema update statements: 404 mapped entities, 403 tables,
+zero missing tables/columns and zero remaining schema SQL. Both Doctrine mapping
+and database schema validation pass. Retailing normalizes its partial unique
+index predicate to PostgreSQL's deparsed representation without weakening
+uniqueness. Do not run the historical migration chain or blind schema update on
+an entity-first production database; retain a distinct baseline/adoption receipt.
 
-ORM schema coverage is a separate gate: 404 mapped entities, 147 missing tables
-(Messaging 127, Localizing 7, Paying 5, Projecting 5, Facting 3), 24 missing columns,
-586 proposed SQL statements. Never execute the automatic schema update: it proposes
-85 DROP TABLE statements. Messaging migrations are dev-only in current Host config;
-isolated registration rehearsal fails in Version20261001151500MessageEntitySchemaAlignment
-because message_message is absent. Do not simply enable these migrations in production.
-Reconcile component-owned schema, migration registration and existing-data adoption
-before promoting the full release.
+Owner read-only production inventory (app/5433) found 258 public tables:
+navigation_menu 21 rows, navigation_item 140 rows, and migration ledger 49 rows.
+The other 255 were empty at that snapshot. Both populated navigation tables
+match target column types, nullability and constraints. Nine source-only tables
+and 154 target-only tables exist; 249 names match. This is not a current write
+freeze or a complete inventory of SQLite, files, queues and external stores.
 
-Development Composer lock refresh still requires reconciliation of the renamed
-Anchoring SDK and canonical path-package metadata. Facting standalone and Host dev
-locks have previously reported advisories; production security audit must be repeated
-for the final artifact. Remaining: component migration coverage, reviewed additive
-schema remediation, existing production database adoption, Explorer/Application route
-ownership, authenticated browser acceptance, final runtime identity, immutable release
-and atomic rollback-capable Nginx promotion. The private qualification worktree is not
-an immutable published release. Do not change the restricted production ingress or
-create a release for every local development fix.
+Prefer side-by-side entity-first production adoption, preserving the previous
+database and its historical ledger. Before switching, obtain a verified full
+backup, revalidate source snapshot and write custody, transfer the actual
+navigation data with constraints enabled, preserve identity sequences and
+verify complete row digests. Do not automatically mark historical migrations
+executed on the new database. The transfer rehearsal between two disposable
+entity-first databases passed: 21 menus, 140 items, exact ordered COPY digests
+and sequence states matched; the source remained unchanged and destination
+schema validation passed. This is synthetic data, not an actual production
+transfer. Backup extraction and actual data adoption remain unqualified.
+
+Private Nginx/PHP-FPM acceptance on the destination fixture: root, catalogs,
+vendor index/redirect and sign-in HTML 200. Shell routes execute 12 JS modules,
+load three CSS sheets, parse 465 rules and initialize providers with complete DOM,
+no page exceptions, failed local assets or overflow. Anonymous message API 401,
+generic Messaging web routes and direct nested PHP 404 as intended. Explorer
+still returns 404; authenticated interactions and final www-data identity remain
+unqualified.
+
+Development Composer lock reconciliation, standalone migration coverage,
+non-ORM stores, actual production backup/adoption, authenticated browser
+acceptance and final immutable release remain open. The private qualification
+worktree is not an immutable published release. Keep the restricted production
+ingress unchanged until rollback-capable cutover is qualified.

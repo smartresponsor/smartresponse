@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8807ffb9ac27ffba1af0c2a46d96a88d",
+    "content-hash": "f86b9626edb7eebc77d721f45beac8d8",
     "packages": [
         {
             "name": "accessing/access",
@@ -11355,12 +11355,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/retailing.git",
-                "reference": "1016228e0a38597770560d725cf0dbdb79ff1cad"
+                "reference": "29dff9bea5110ab47dff234b2c4a8e049ea7dd0a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/1016228e0a38597770560d725cf0dbdb79ff1cad",
-                "reference": "1016228e0a38597770560d725cf0dbdb79ff1cad",
+                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/29dff9bea5110ab47dff234b2c4a8e049ea7dd0a",
+                "reference": "29dff9bea5110ab47dff234b2c4a8e049ea7dd0a",
                 "shasum": ""
             },
             "require": {
@@ -11450,7 +11450,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Retail marketplace product component",
-            "time": "2026-12-01T05:45:37+00:00"
+            "time": "2026-12-01T06:37:35+00:00"
         },
         {
             "name": "rolling/role",
