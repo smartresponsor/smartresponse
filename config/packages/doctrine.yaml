@@ -124,7 +124,7 @@ doctrine:
                         is_bundle: false
                         type: attribute
                         dir: '%kernel.project_dir%/vendor/facting/fact/src/Entity'
-                        prefix: 'App\Entity\Fact'
+                        prefix: 'App\Facting\Entity\Fact'
                         alias: Facting
                     Paging:
                         is_bundle: false

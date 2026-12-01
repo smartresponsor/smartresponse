@@ -16,6 +16,24 @@ final class Version20260802060000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // A component-owned menu/item baseline supersedes this legacy item-only bootstrap.
+        $hasMenu = $schema->hasTable('navigation_menu');
+        $canonicalItem = $schema->hasTable('navigation_item') && $schema->getTable('navigation_item')->hasColumn('menu_id');
+        if ($hasMenu || $canonicalItem) {
+            $this->abortIf(!$hasMenu || !$canonicalItem, 'Incomplete Navigating menu/item baseline.');
+            $required = [
+                'navigation_menu' => ['id', 'version', 'menu_key', 'slug', 'label', 'location', 'type', 'visible_for_roles', 'visible_for_scopes', 'visible_for_environments', 'priority', 'enabled', 'metadata', 'created_at', 'modified_at', 'created_by', 'modified_by'],
+                'navigation_item' => ['id', 'version', 'navigation_key', 'label', 'slug', 'route_name', 'route_parameters', 'path_target', 'operation', 'type', 'icon', 'badge', 'visible_for_roles', 'visible_for_scopes', 'visible_for_environments', 'position', 'enabled', 'metadata', 'archived_at', 'created_at', 'modified_at', 'created_by', 'modified_by', 'menu_id', 'parent_id'],
+            ];
+            foreach ($required as $table => $columns) {
+                foreach ($columns as $column) {
+                    $this->abortIf(!$schema->getTable($table)->hasColumn($column), sprintf('Navigating adoption requires %s.%s.', $table, $column));
+                }
+            }
+            $this->abortIf($schema->getTable('navigation_item')->hasColumn('parent_key'), 'Ambiguous Navigating parent identity.');
+            return;
+        }
+
         $this->addSql(<<<'SQL'
 CREATE TABLE IF NOT EXISTS navigation_item (
     id SERIAL NOT NULL,
@@ -49,6 +67,6 @@ SQL);
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE IF EXISTS navigation_item');
+        $this->throwIrreversibleMigrationException('Navigation items may be adopted from the component baseline; automatic rollback cannot establish ownership.');
     }
 }

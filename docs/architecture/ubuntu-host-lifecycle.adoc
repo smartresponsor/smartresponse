@@ -1,0 +1,252 @@
+= Ubuntu Gold Host Development and Production Lifecycle
+:status: accepted operating direction; dependency-store implementation pending
+:revdate: 2026-11-30
+
+This is the Host-owned operational contract for development, historical consolidation,
+and production deployment. Read it before working on App or investigating a Host dependency.
+It supplements the repository README, AGENTS.md, platform Gating canon and the
+link:database-production-readiness-contour.md[database production readiness contract].
+It does not replace the platform-wide rules owned by Documentating and Gating.
+
+== 1. Authority and machine roles
+
+* Ubuntu Gold is the primary development machine for App and all platform repositories.
+  The canonical App checkout is `/home/alex/smartresponse/App`. Resolve each component's
+  canonical Ubuntu checkout from the actual repository and Composer path configuration;
+  do not guess paths from component names.
+* Windows Silver is the historical source of potentially valuable unpublished development.
+  It is not the normal destination for new bug fixes once the component has been reconciled.
+* GitHub records accepted versioned source and provenance. A remote branch is not grounds
+  for deleting unpublished work on either machine.
+* A dirty canonical checkout is valid development state. Production never executes that checkout.
+
+== 2. Host-driven historical consolidation
+
+When a Host dependency is missing, broken or incompatible:
+
+. Inspect its Windows checkout before replacing or fixing it on Ubuntu unless a durable
+  reconciliation record establishes that Windows has no new historical changes.
+  Inspect tracked modifications, untracked source, relevant ignored source artifacts,
+  stashes, local/remote branches, unpublished commits, divergence, incomplete merges,
+  tests, migrations and configuration. Do not copy secrets, vendor, cache or build
+  output as source; recover valuable source deliberately.
+. Compare Windows, Ubuntu and GitHub histories and implementation semantics. Preserve
+  local work on both machines. Reconcile conflicts based on actual behavior, provenance,
+  tests and current platform canon, not timestamps or blanket ours/theirs.
+  Do not reset, clean, discard branches or overwrite valuable work.
+. Publish the reconciled result through the established signed commit/review/merge
+  workflow. Record the accepted SHA and unresolved history separately.
+. Update the canonical Ubuntu component checkout safely; preserve unrelated local changes.
+. Fix the original and directly related integration defects on Ubuntu in that canonical
+  component repository. Follow Symfony 8, PHP 8.4, App namespace and Gating; no
+  src/Domain, Ports or Adapters. Do not patch installed vendor or mask component defects
+  in Host. Re-run Host integration and proceed to the next real blocker.
+. Record closure evidence (Windows scanned refs and dirty state, recovered changes,
+  accepted SHA, Ubuntu checkout, tests and Host integration). Once the historical
+  inventory is reconciled, Ubuntu is the ongoing development authority for that
+  component; repeat Windows recovery only on new evidence or an open recovery item.
+
+Suggested inventory statuses: LEGACY_PENDING, RECONCILING, CANONICAL_UBUNTU,
+HOST_INTEGRATED. These labels describe separate recovery and integration milestones;
+they are not yet an implemented state machine. A component may regress in integration
+without losing its historical reconciliation evidence.
+
+== 3. Canonical local development
+
+* Work directly in `/home/alex/smartresponse/App` and canonical component checkouts.
+  No routine development worktrees, release candidates, copied snapshots or deployments
+  are required for local code changes.
+* App is the root composition host and its development `composer.json` / `composer.lock`
+  use Composer path repositories and symlinks to actual canonical local components.
+  Canon053's ordinary sibling isolation does not restrict the Host aggregator.
+  Third-party packages use normal Composer installation. Components retain their
+  own declared dependencies, not implicit coupling to arbitrary neighboring folders.
+* The canonical local HTTP endpoint is `127.0.0.1:8000`, rooted in App/public.
+  Use the canonical router and Ubuntu-native lifecycle commands. Port 8080 belongs
+  to Mobiling. Do not substitute a temporary worktree or production release for port 8000.
+* Run the local server as the owner through the authorized execution path; keep
+  development environment, cache, logs and data separate from production.
+  No production database, live queues or external side effects by default.
+* Ubuntu owner-local entrypoint: `make dev-up` (`deploy/dev/ubuntu.py`),
+  `make dev-down`, `make dev-status`, and `make dev-console ARGS="..."`.
+  Owner `alex` (UID 1000) runs PostgreSQL 16 on 127.0.0.1:55432 and PHP on 127.0.0.1:8000.
+  The private state root is `~/.local/state/smartresponse-host-dev`; respect explicit
+  `APP_CACHE_DIR` in every environment, including dev, so owner and MCP-generated caches
+  never need cross-identity access. Preserve shared `smartresponse` group read/traverse
+  access to installed canonical development vendor files; never recursively follow package symlinks.
+  First bootstrap creates the isolated app schema and imports navigation menus once.
+  The baseline uses in-memory queues, null mail and disabled external endpoints.
+* Start Host-level infrastructure once for all components: PostgreSQL, SQLite local
+  files, Redis, RabbitMQ, Elasticsearch, Mailpit and Mercure where required by the
+  actual runtime profile. See link:../../deploy/docker/README.adoc[Host infrastructure].
+  Do not duplicate infrastructure per component. Existing native services may be reused
+  only when the development binding is explicit and isolated.
+* Entity-first development applies to local schema. Destructive production schema
+  commands are forbidden. Production uses reviewed component-owned versioned migrations,
+  data-preserving adoption and the separate readiness contract.
+* Acceptance: canonical App boots from the live checkout, dependency symlinks resolve
+  to canonical sources, PHP/Symfony/Composer and required services work, meaningful
+  routes and assets operate, and development edits are reflected without release promotion.
+  Record real missing capabilities rather than claim full Host readiness from a single endpoint.
+
+== 4. Production release lifecycle
+
+Production is separate. Use a release worktree/candidate only when preparing deployment,
+pinned to accepted GitHub commits. The candidate is a build and qualification boundary,
+not the persistent local development workspace.
+
+[source,text]
+----
+/home/alex/smartresponse/App            live development
+/home/alex/smartresponse/.worktrees/    temporary production candidate preparation
+/srv/smartresponse/
+  releases/<release-id>/               immutable qualified Host artifact
+  current -> releases/<release-id>     stable active release pointer
+  shared/                             controlled persistent application state
+  dependencies/                       TARGET immutable dependency store (not yet deployed)
+----
+
+* Production uses `composer.prod.json` and `composer.prod.lock`. Build installed Symfony
+  bundles/packages from exact pinned versions/references; no symlinks to mutable
+  development repositories or temporary worktrees. Install production dependencies
+  with --no-dev, approved plugins/scripts and optimized autoloading. Test dependencies
+  may exist in qualification builds, not in the final runtime unless explicitly justified.
+* Record source commit/tree, manifest and lock hashes, exact component references,
+  PHP/platform and Composer identity, install profile, dependency artifact digest,
+  runtime configuration references and build provenance. A release ID must identify
+  the exact qualified artifact, including its dependency closure; never overwrite it.
+* Generate and validate autoload, assets and runtime configuration for the exact release;
+  do not share generated Host metadata or writable caches blindly across builds.
+* Use separate production service identity and environment/secrets outside Git,
+  including persistent APP_SECRET, PostgreSQL bindings, SQLite shared state and other
+  required services. Follow the existing Vaulting contract for secret delivery.
+* Before admitting new traffic, verify compatibility, approved migrations, routes,
+  access boundaries, required services and the actual HTTP canary. Avoid re-running
+  completed qualification without a changed input or new evidence.
+* Nginx serves `/srv/smartresponse/current/public` through the production PHP-FPM
+  socket. Do not reconfigure Nginx for each SHA or point it at a candidate worktree.
+  Atomically replace the current symlink on the same filesystem, coordinate FPM/
+  OPcache/worker generation and confirm the actual ingress generation. Keep the
+  previous compatible release and rollback procedure. Database changes must remain
+  rollback-compatible or have an explicit recovery plan.
+* Do not enable unqualified components, write routes or public ingress merely
+  because a single component passes. Full Host activation is a separate milestone.
+
+== 5. Target: immutable shared dependency storage
+
+The agreed direction is immutable releases with a shared versioned/content-addressed
+dependency store. It is not a single mutable shared vendor directory. The goal is
+deduplication of dependency bytes and reuse of qualified build inputs while keeping
+each release independently reproducible and rollback-safe.
+
+Three different layers must remain distinct:
+
+* Composer download cache: reuse dist archives and VCS cache across authorized builds;
+  cache is disposable and not runtime authority. Never put credentials in shared cache.
+* Immutable installed package payloads: store by verified content digest and package
+  identity/reference, preserving permissions and file/symlink structure; a build-input
+  fingerprint includes production manifest/lock, exact package graph, PHP/platform,
+  Composer version, install flags and approved plugins/scripts. A lock hash alone
+  does not identify the installed artifact. Hash actual output and verify reuse.
+* Release-local vendor view: keep Composer-generated autoload, installed metadata,
+  binaries/proxies, Host classmap and any build-specific files coherent with that
+  release's own source and paths. Never use a shared mutable vendor/composer.
+  Package payloads can share immutable storage physically while the logical vendor
+  tree remains ordinary Composer layout.
+
+Implementation choice to qualify on Ubuntu: build in isolated staging from a trusted
+cache; use filesystem reflinks (copy-on-write) for identical payloads when supported.
+If unavailable, consider root-owned immutable content-addressed payloads with validated
+read-only hardlinks or versioned package links only after proving Composer, Symfony,
+assets, scripts, autoload paths and FPM compatibility. Hardlinks share the same inode:
+never chmod/chown or mutate a linked file in place; staging writes must be isolated,
+and immutable payloads and consumers must not be writable by build/runtime identities.
+No symlink to a mutable workspace, no unverified reuse of vendor from another release.
+If no safe deduplication mechanism is available, retain a conventional isolated
+installation using the shared download cache until one is qualified.
+
+Admission requires hash/provenance checks, atomic publication of store entries,
+concurrency protection, no partial entries, package and release path containment,
+verification of installed references and an actual HTTP boot. A previous artifact
+must remain readable unchanged after a new release, Composer operation and rollback.
+Garbage collection must retain all references from current, rollback, candidates and
+running processes and remove only unreferenced content under a controlled lock.
+Do not delete existing releases or change filesystem/storage merely to introduce dedup.
+
+The storage optimization is a target design, not a claim that Composer has a built-in
+content-addressed installed-package store or that it is already deployed here.
+Benchmark actual filesystem support and disk savings before selecting the implementation.
+
+References: https://getcomposer.org/doc/articles/caching.md[Composer caching],
+https://getcomposer.org/doc/03-cli.md[Composer CLI],
+https://nix.dev/manual/nix/2.36/glossary[Nix immutable store concepts],
+https://www.gnu.org/software/coreutils/manual/coreutils.html[GNU reflink copies].
+These are design references, not a requirement to install Nix or change Symfony.
+
+== 6. Current transition checkpoint (2026-11-30 CST)
+
+Restricted Messaging production is active in the full Host release
+`717d70d03de3eeed516db3faff7a3c3c49bd4eaa`. Only GET /api/message and
+GET /api/message/{id} are admitted; other routes remain in maintenance.
+The existing artifact has a separately installed vendor tree (243 entries including
+development packages), not the target deduplicated production-only layout.
+Do not dismantle this working restricted release during development restoration.
+
+The canonical Ubuntu App checkout is based on owner-signed commit 85f30cd.
+Owner-native development remains on port 8000, with persistent PostgreSQL 16 on
+55432 and private cache custody. The reviewed production lock now also pins
+Retailing master 29dff9bea5110ab47dff234b2c4a8e049ea7dd0a.
+
+Facting, Attaching, Ordering, Retailing and Currencing source fixes are accepted
+into their masters. GitHub CI is not a source-acceptance gate for this ENG-28
+track by owner instruction; local qualification remains mandatory.
+
+The master-pinned production graph installs 210 production packages, zero dev
+packages and no package symlinks or duplicate Kernel warning. The historical
+production migration configuration executed 128 migrations / 2425 SQL queries
+on disposable PostgreSQL 16, but did not produce complete ORM coverage. The
+historical adoption regression passed 10 tests / 12 assertions. Messaging
+migration registration and other component migration coverage remain separate
+remediation tracks. Never fabricate migration receipts.
+
+The owner authorized schema update. On an isolated migrated fixture, force
+update failed on Projecting's project_status_idx collision (legacy project
+versus ORM project_project). On a new disposable database, the final installed
+graph executed 1201 schema update statements: 404 mapped entities, 403 tables,
+zero missing tables/columns and zero remaining schema SQL. Both Doctrine mapping
+and database schema validation pass. Retailing normalizes its partial unique
+index predicate to PostgreSQL's deparsed representation without weakening
+uniqueness. Do not run the historical migration chain or blind schema update on
+an entity-first production database; retain a distinct baseline/adoption receipt.
+
+Owner read-only production inventory (app/5433) found 258 public tables:
+navigation_menu 21 rows, navigation_item 140 rows, and migration ledger 49 rows.
+The other 255 were empty at that snapshot. Both populated navigation tables
+match target column types, nullability and constraints. Nine source-only tables
+and 154 target-only tables exist; 249 names match. This is not a current write
+freeze or a complete inventory of SQLite, files, queues and external stores.
+
+Prefer side-by-side entity-first production adoption, preserving the previous
+database and its historical ledger. Before switching, obtain a verified full
+backup, revalidate source snapshot and write custody, transfer the actual
+navigation data with constraints enabled, preserve identity sequences and
+verify complete row digests. Do not automatically mark historical migrations
+executed on the new database. The transfer rehearsal between two disposable
+entity-first databases passed: 21 menus, 140 items, exact ordered COPY digests
+and sequence states matched; the source remained unchanged and destination
+schema validation passed. This is synthetic data, not an actual production
+transfer. Backup extraction and actual data adoption remain unqualified.
+
+Private Nginx/PHP-FPM acceptance on the destination fixture: root, catalogs,
+vendor index/redirect and sign-in HTML 200. Shell routes execute 12 JS modules,
+load three CSS sheets, parse 465 rules and initialize providers with complete DOM,
+no page exceptions, failed local assets or overflow. Anonymous message API 401,
+generic Messaging web routes and direct nested PHP 404 as intended. Explorer
+still returns 404; authenticated interactions and final www-data identity remain
+unqualified.
+
+Development Composer lock reconciliation, standalone migration coverage,
+non-ORM stores, actual production backup/adoption, authenticated browser
+acceptance and final immutable release remain open. The private qualification
+worktree is not an immutable published release. Keep the restricted production
+ingress unchanged until rollback-capable cutover is qualified.

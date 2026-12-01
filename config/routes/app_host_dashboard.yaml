@@ -4,3 +4,13 @@ app_host_store:
     methods: [GET]
     defaults:
         _view_controlled: true
+
+# Legacy public marketplace link; Cruding remains the owner of the index.
+app_host_vendor_index_redirect:
+    path: /vendor/
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::urlRedirectAction
+    methods: [GET]
+    defaults:
+        path: /vendor/index
+        permanent: false
+        keepQueryParams: true

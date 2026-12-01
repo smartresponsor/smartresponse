@@ -4,6 +4,12 @@ App is the core host Symfony application for the multi-domain SaaS platform. It 
 
 This project is the main runtime execution boundary and deployment target.
 
+## Ubuntu Gold lifecycle
+
+Read the [Host development and production lifecycle](docs/architecture/ubuntu-host-lifecycle.adoc) before changing App or its dependencies. Development runs directly from canonical Ubuntu checkouts with Composer path symlinks at `127.0.0.1:8000`; recover historical Windows work through GitHub before fixing affected dependencies on Ubuntu. Release candidates are production-only; production uses pinned installed bundles, immutable releases and the stable Nginx current pointer. The shared immutable dependency store is the target, not a deployed feature.
+
+On Ubuntu Gold, run `make dev-up` as the development owner (`alex`, UID 1000). Use `make dev-down`, `make dev-status` and `make dev-console ARGS="..."` for the native lifecycle. Windows scripts remain legacy entrypoints. The owner-local PostgreSQL 16 baseline and HTTP smoke have passed; other infrastructure integrations are not yet fully qualified.
+
 ## Current Posture
 
 ### What the component already does
@@ -46,10 +52,11 @@ composer run memory:scope:resolve
 
 The command is read-only by default. It reports the active project, Composer-linked read projects, edit projects, dependency fingerprint, and the navigation-only global `www` graph. Add `--write-cache` to generate `.codebase-memory/resolved-scope.json`; this cache is derived output, not a manual source-of-truth manifest.
 
-Boot the development server:
+Boot the canonical Ubuntu development server (as `alex`, without sudo):
 ```bash
-php -S 127.0.0.1:8000 -t public public/index.php
+make dev-up
 ```
+The native lifecycle uses persistent isolated development PostgreSQL on port 55432, a private runtime environment and cache, and systemd user services. Do not substitute the raw PHP command or the production runtime for this entrypoint.
 
 `127.0.0.1:8000` is the canonical persistent local Symfony/App host monitored by Console MCP. Port `8080` belongs to the separate Mobiling `mobile-edge` runtime and must not be used as an alternate App host port.
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bb3c9000c67c6574589beb564214eeb5",
+    "content-hash": "f86b9626edb7eebc77d721f45beac8d8",
     "packages": [
         {
             "name": "accessing/access",
@@ -1549,12 +1549,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/attaching.git",
-                "reference": "a273ee52b779f1ee18bd9a278362b2457e3d8b7a"
+                "reference": "578728fb92875d3b8560439170113ef8261b12f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/attaching/zipball/a273ee52b779f1ee18bd9a278362b2457e3d8b7a",
-                "reference": "a273ee52b779f1ee18bd9a278362b2457e3d8b7a",
+                "url": "https://api.github.com/repos/smartresponsor/attaching/zipball/578728fb92875d3b8560439170113ef8261b12f3",
+                "reference": "578728fb92875d3b8560439170113ef8261b12f3",
                 "shasum": ""
             },
             "require": {
@@ -1604,11 +1604,13 @@
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
-                    "App\\": "app/",
                     "App\\Attaching\\": "src/"
                 }
             },
             "autoload-dev": {
+                "classmap": [
+                    "app/Kernel.php"
+                ],
                 "psr-4": {
                     "App\\Attaching\\Tests\\": "tests/"
                 }
@@ -1648,7 +1650,7 @@
                 "proprietary"
             ],
             "description": "Attaching process app",
-            "time": "2026-10-12T20:45:28+00:00"
+            "time": "2026-12-01T05:34:53+00:00"
         },
         {
             "name": "brick/math",
@@ -2560,12 +2562,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/currencing.git",
-                "reference": "e4db8025bb2bfc701babe783c41e43397b866e3f"
+                "reference": "970148afe93d6e4962005e6b676cce8a1d4a7204"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/currencing/zipball/e4db8025bb2bfc701babe783c41e43397b866e3f",
-                "reference": "e4db8025bb2bfc701babe783c41e43397b866e3f",
+                "url": "https://api.github.com/repos/smartresponsor/currencing/zipball/970148afe93d6e4962005e6b676cce8a1d4a7204",
+                "reference": "970148afe93d6e4962005e6b676cce8a1d4a7204",
                 "shasum": ""
             },
             "require": {
@@ -2680,7 +2682,7 @@
                 "proprietary"
             ],
             "description": "Currencing process app",
-            "time": "2026-09-14T14:49:32+00:00"
+            "time": "2026-12-01T05:57:00+00:00"
         },
         {
             "name": "delivering/delivery",
@@ -4786,24 +4788,29 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/facting.git",
-                "reference": "dfb95b4cb1dad099bde0a25186f9b3aeb79ce284"
+                "reference": "0500538beaea2ba19f227fcba6b1b4b746478789"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
-                "reference": "dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
+                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/0500538beaea2ba19f227fcba6b1b4b746478789",
+                "reference": "0500538beaea2ba19f227fcba6b1b4b746478789",
                 "shasum": ""
             },
             "require": {
                 "accessing/access": "dev-master",
-                "cruding/crud": "dev-master || dev-feature/http-api-crud-classification",
+                "collectioning/collection": "dev-master",
+                "cruding/crud": "dev-master",
                 "doctrine/doctrine-bundle": "^3.2",
+                "doctrine/doctrine-migrations-bundle": "^4.0",
                 "doctrine/orm": "^3.3",
                 "easycorp/easyadmin-bundle": "^5.0",
                 "ext-json": "*",
                 "ext-pdo": "*",
                 "ext-pdo_pgsql": "*",
+                "ext-pdo_sqlite": "*",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
+                "nelmio/api-doc-bundle": "^5.12",
                 "objecting/object": "dev-master",
                 "php": ">=8.4",
                 "symfony/config": "^8.1",
@@ -4816,15 +4823,21 @@
                 "symfony/routing": "^8.1",
                 "symfony/runtime": "^8.1",
                 "symfony/security-bundle": "^8.1",
+                "symfony/twig-bundle": "^8.1",
                 "symfony/yaml": "^8.1",
+                "tabling/table": "dev-master",
                 "viewing/view": "dev-master"
             },
             "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.60",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "gating/gate": "dev-master",
                 "league/openapi-psr7-validator": "^0.22.0",
                 "nyholm/psr7": "^1.8",
-                "phpunit/phpunit": "^10.0",
-                "symfony/browser-kit": "^8.1"
+                "phpstan/phpstan": "^2.2",
+                "phpunit/phpunit": "^11.5",
+                "symfony/browser-kit": "^8.1",
+                "symfony/panther": "^2.4",
+                "symfony/test-pack": "^1.2"
             },
             "default-branch": true,
             "type": "symfony-bundle",
@@ -4835,7 +4848,7 @@
             },
             "autoload": {
                 "psr-4": {
-                    "App\\": "src/"
+                    "App\\Facting\\": "src/"
                 }
             },
             "autoload-dev": {
@@ -4843,20 +4856,44 @@
                     "app/Kernel.php"
                 ],
                 "psr-4": {
-                    "App\\Test\\": "test/",
-                    "App\\Tests\\": "tests/"
+                    "App\\Facting\\Tests\\": "tests/"
                 }
             },
             "scripts": {
                 "test": [
                     "phpunit -c phpunit.xml.dist"
+                ],
+                "test:coverage": [
+                    "@php -d xdebug.mode=coverage tools/coverage/fact-php-coverage.php --branch-coverage --coverage-text=var/coverage/summary.txt"
+                ],
+                "cs:check": [
+                    "php-cs-fixer fix --dry-run --diff --verbose"
+                ],
+                "cs:fix": [
+                    "php-cs-fixer fix --verbose"
+                ],
+                "phpstan": [
+                    "phpstan analyse -c phpstan.neon"
+                ],
+                "schema:validate": [
+                    "@php bin/console doctrine:schema:validate",
+                    "@php bin/console doctrine:migrations:up-to-date"
+                ],
+                "quality": [
+                    "@cs:check",
+                    "@phpstan",
+                    "@test",
+                    "@gate"
+                ],
+                "gate": [
+                    "@php vendor/bin/gating check --target=."
                 ]
             },
             "license": [
                 "proprietary"
             ],
-            "description": "Append-oriented auditable business fact ledger for SmartResponsor platform capabilities",
-            "time": "2026-11-29T17:40:15+00:00"
+            "description": "Append-oriented auditable business fact ledger for multi-domain SaaS platform capabilities",
+            "time": "2026-12-01T04:26:31+00:00"
         },
         {
             "name": "failing/failure",
@@ -8451,12 +8488,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/ordering.git",
-                "reference": "732d66cbfbb37985466b923d8db1f69ac40c15cb"
+                "reference": "e9c3164ea6c53102f00f5a0da631cb7550f04f76"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/ordering/zipball/732d66cbfbb37985466b923d8db1f69ac40c15cb",
-                "reference": "732d66cbfbb37985466b923d8db1f69ac40c15cb",
+                "url": "https://api.github.com/repos/smartresponsor/ordering/zipball/e9c3164ea6c53102f00f5a0da631cb7550f04f76",
+                "reference": "e9c3164ea6c53102f00f5a0da631cb7550f04f76",
                 "shasum": ""
             },
             "require": {
@@ -8584,7 +8621,7 @@
                 "proprietary"
             ],
             "description": "Symfony ordering component for order lifecycle, pricing, fulfillment, refunds, and operational processing.",
-            "time": "2026-09-21T01:07:00+00:00"
+            "time": "2026-12-01T05:45:31+00:00"
         },
         {
             "name": "paging/page",
@@ -11318,12 +11355,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/retailing.git",
-                "reference": "c2df7871e9675ae25889e76e9d346bf761658093"
+                "reference": "29dff9bea5110ab47dff234b2c4a8e049ea7dd0a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/c2df7871e9675ae25889e76e9d346bf761658093",
-                "reference": "c2df7871e9675ae25889e76e9d346bf761658093",
+                "url": "https://api.github.com/repos/smartresponsor/retailing/zipball/29dff9bea5110ab47dff234b2c4a8e049ea7dd0a",
+                "reference": "29dff9bea5110ab47dff234b2c4a8e049ea7dd0a",
                 "shasum": ""
             },
             "require": {
@@ -11413,7 +11450,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Retail marketplace product component",
-            "time": "2026-11-29T03:38:11+00:00"
+            "time": "2026-12-01T06:37:35+00:00"
         },
         {
             "name": "rolling/role",
