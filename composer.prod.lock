@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f86b9626edb7eebc77d721f45beac8d8",
+    "content-hash": "4522dbbca912b63ca5a107d0938f6fb7",
     "packages": [
         {
             "name": "accessing/access",
@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/accessing.git",
-                "reference": "cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab"
+                "reference": "ac8cbf15aa414530eba034270b02eb2f2d356a36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab",
-                "reference": "cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab",
+                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/ac8cbf15aa414530eba034270b02eb2f2d356a36",
+                "reference": "ac8cbf15aa414530eba034270b02eb2f2d356a36",
                 "shasum": ""
             },
             "require": {
@@ -174,7 +174,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Accessing process app",
-            "time": "2026-11-28T07:08:42+00:00"
+            "time": "2026-12-01T18:55:20+00:00"
         },
         {
             "name": "addressing/address",
@@ -6476,12 +6476,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/messaging.git",
-                "reference": "af9962b32afceba63e5a8a34a91a5a526e21c2dc"
+                "reference": "cecce949cf0041d2ad0ee7c94fd83b8326288d64"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/messaging/zipball/af9962b32afceba63e5a8a34a91a5a526e21c2dc",
-                "reference": "af9962b32afceba63e5a8a34a91a5a526e21c2dc",
+                "url": "https://api.github.com/repos/smartresponsor/messaging/zipball/cecce949cf0041d2ad0ee7c94fd83b8326288d64",
+                "reference": "cecce949cf0041d2ad0ee7c94fd83b8326288d64",
                 "shasum": ""
             },
             "require": {
@@ -6899,7 +6899,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Messaging process app",
-            "time": "2026-12-01T00:52:02+00:00"
+            "time": "2026-12-01T21:17:12+00:00"
         },
         {
             "name": "moneyphp/money",

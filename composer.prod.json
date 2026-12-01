@@ -250,7 +250,7 @@
   "require": {
     "php": "^8.4",
     "vendoring/vendor": "dev-master#2b00ace398fdd34f4fd69dde021b8244f6432b51",
-    "accessing/access": "dev-master#cfd3acd50ea3db75ddf186cb1b73d401ce9ec4ab",
+    "accessing/access": "dev-master#ac8cbf15aa414530eba034270b02eb2f2d356a36",
     "addressing/address": "dev-fix/addressing-consolidated-acceptance-20261127#21773a3352e9fe73a23d3f12de74434c67e07f93 as dev-master",
     "administering/administration": "dev-master#da970a83cceebe5c37474e3fe9d97631947af265",
     "analysing/analytics": "dev-master#7f1dc110fd97b2825016bf201fa05169cef858ad",
@@ -273,7 +273,7 @@
     "localizing/locale": "dev-master",
     "locating/location": "dev-master#968d2c87a85e0990bd2458f75adb831b971f1da4",
     "managing/manage": "dev-master#eb1f7994897d36e028bc7a9176ee6c70c653ccf7",
-    "messaging/message": "dev-master#af9962b32afceba63e5a8a34a91a5a526e21c2dc",
+    "messaging/message": "dev-master#cecce949cf0041d2ad0ee7c94fd83b8326288d64",
     "navigating/navigation": "dev-master",
     "objecting/object": "dev-master",
     "ordering/order": "dev-master#e9c3164ea6c53102f00f5a0da631cb7550f04f76",
