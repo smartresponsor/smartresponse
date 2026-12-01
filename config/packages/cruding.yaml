@@ -7,6 +7,9 @@ cruding:
     route_guard:
         runtime_entity_env: APP_RUNTIME_ENTITY_FROM_LOCK
         runtime_lock_glob: config/kernel/runtime_scope.{env}.lock.php
+        # Messaging is admitted only through scoped read controllers.
+        reserved_tokens: [message, messages, messaging]
+        resource_path_reserved_tokens: [message, messages, messaging]
     entity_class_alias_map:
         vendor: 'App\Vendoring\Entity\Vendor\VendorEntity'
         domain/declaration: 'App\Domaining\Entity\DomainDeclaration'
@@ -14,7 +17,6 @@ cruding:
         task: 'App\Retailing\Entity\Retail\RetailEntity'
         service: 'App\Retailing\Entity\Retail\RetailEntity'
         product: 'App\Retailing\Entity\Retail\RetailEntity'
-        message: 'App\Messaging\Entity\Message\MessageEntity'
         order: 'App\Ordering\Entity\Order\OrderEntity'
         shipment: 'App\Shipping\Entity\Shipping\ShipmentEntity'
         address: 'App\Addressing\Entity\AddressEntity'

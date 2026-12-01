@@ -1,2 +1,2 @@
-messaging_routes:
-  resource: '../../vendor/messaging/message/config/component/routes.yaml'
+# Messaging routes are explicitly admitted in 00_messaging.yaml.
+# Do not import the unrestricted component routing catalog.

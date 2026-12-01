@@ -31,7 +31,6 @@ parameters:
     app.crud.attachment_owner_class_by_type:
         vendor: 'App\Vendoring\Entity\Vendor\VendorEntity'
         project: 'App\Projecting\Entity\Project\ProjectEntity'
-        message: 'App\Messaging\Entity\Message\MessageEntity'
         category: 'App\Cataloging\Entity\Catalog\CatalogCategoryEntity'
         product: 'App\Retailing\Entity\Retail\RetailEntity'
 

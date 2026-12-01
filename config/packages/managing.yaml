@@ -8,7 +8,6 @@ managing:
     - commissioning
     - currencing
     - exchanging
-    - messaging
     - ordering
     - paging
     - paying
@@ -30,7 +29,6 @@ when@prod:
       - commissioning
       - currencing
       - exchanging
-      - messaging
       - ordering
       - paging
       - paying
