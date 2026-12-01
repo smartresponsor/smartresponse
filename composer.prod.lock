@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bb3c9000c67c6574589beb564214eeb5",
+    "content-hash": "9736620a80d9ff8595c7b2b8014a58ea",
     "packages": [
         {
             "name": "accessing/access",
@@ -4786,24 +4786,29 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/facting.git",
-                "reference": "dfb95b4cb1dad099bde0a25186f9b3aeb79ce284"
+                "reference": "0500538beaea2ba19f227fcba6b1b4b746478789"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
-                "reference": "dfb95b4cb1dad099bde0a25186f9b3aeb79ce284",
+                "url": "https://api.github.com/repos/smartresponsor/facting/zipball/0500538beaea2ba19f227fcba6b1b4b746478789",
+                "reference": "0500538beaea2ba19f227fcba6b1b4b746478789",
                 "shasum": ""
             },
             "require": {
                 "accessing/access": "dev-master",
-                "cruding/crud": "dev-master || dev-feature/http-api-crud-classification",
+                "collectioning/collection": "dev-master",
+                "cruding/crud": "dev-master",
                 "doctrine/doctrine-bundle": "^3.2",
+                "doctrine/doctrine-migrations-bundle": "^4.0",
                 "doctrine/orm": "^3.3",
                 "easycorp/easyadmin-bundle": "^5.0",
                 "ext-json": "*",
                 "ext-pdo": "*",
                 "ext-pdo_pgsql": "*",
+                "ext-pdo_sqlite": "*",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
+                "nelmio/api-doc-bundle": "^5.12",
                 "objecting/object": "dev-master",
                 "php": ">=8.4",
                 "symfony/config": "^8.1",
@@ -4816,15 +4821,21 @@
                 "symfony/routing": "^8.1",
                 "symfony/runtime": "^8.1",
                 "symfony/security-bundle": "^8.1",
+                "symfony/twig-bundle": "^8.1",
                 "symfony/yaml": "^8.1",
+                "tabling/table": "dev-master",
                 "viewing/view": "dev-master"
             },
             "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.60",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "gating/gate": "dev-master",
                 "league/openapi-psr7-validator": "^0.22.0",
                 "nyholm/psr7": "^1.8",
-                "phpunit/phpunit": "^10.0",
-                "symfony/browser-kit": "^8.1"
+                "phpstan/phpstan": "^2.2",
+                "phpunit/phpunit": "^11.5",
+                "symfony/browser-kit": "^8.1",
+                "symfony/panther": "^2.4",
+                "symfony/test-pack": "^1.2"
             },
             "default-branch": true,
             "type": "symfony-bundle",
@@ -4835,7 +4846,7 @@
             },
             "autoload": {
                 "psr-4": {
-                    "App\\": "src/"
+                    "App\\Facting\\": "src/"
                 }
             },
             "autoload-dev": {
@@ -4843,20 +4854,44 @@
                     "app/Kernel.php"
                 ],
                 "psr-4": {
-                    "App\\Test\\": "test/",
-                    "App\\Tests\\": "tests/"
+                    "App\\Facting\\Tests\\": "tests/"
                 }
             },
             "scripts": {
                 "test": [
                     "phpunit -c phpunit.xml.dist"
+                ],
+                "test:coverage": [
+                    "@php -d xdebug.mode=coverage tools/coverage/fact-php-coverage.php --branch-coverage --coverage-text=var/coverage/summary.txt"
+                ],
+                "cs:check": [
+                    "php-cs-fixer fix --dry-run --diff --verbose"
+                ],
+                "cs:fix": [
+                    "php-cs-fixer fix --verbose"
+                ],
+                "phpstan": [
+                    "phpstan analyse -c phpstan.neon"
+                ],
+                "schema:validate": [
+                    "@php bin/console doctrine:schema:validate",
+                    "@php bin/console doctrine:migrations:up-to-date"
+                ],
+                "quality": [
+                    "@cs:check",
+                    "@phpstan",
+                    "@test",
+                    "@gate"
+                ],
+                "gate": [
+                    "@php vendor/bin/gating check --target=."
                 ]
             },
             "license": [
                 "proprietary"
             ],
-            "description": "Append-oriented auditable business fact ledger for SmartResponsor platform capabilities",
-            "time": "2026-11-29T17:40:15+00:00"
+            "description": "Append-oriented auditable business fact ledger for multi-domain SaaS platform capabilities",
+            "time": "2026-12-01T04:26:31+00:00"
         },
         {
             "name": "failing/failure",

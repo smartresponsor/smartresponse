@@ -24,11 +24,11 @@ class Kernel extends BaseKernel
 
     public function getCacheDir(): string
     {
-        if ('dev' !== $this->environment) {
-            $override = $_SERVER['APP_CACHE_DIR'] ?? $_ENV['APP_CACHE_DIR'] ?? null;
-            if (is_string($override) && '' !== trim($override)) {
-                return rtrim($override, '/\\');
-            }
+        // An explicitly selected runtime cache must also isolate development
+        // executions under different local identities.
+        $override = $_SERVER['APP_CACHE_DIR'] ?? $_ENV['APP_CACHE_DIR'] ?? null;
+        if (is_string($override) && '' !== trim($override)) {
+            return rtrim($override, '/\\');
         }
 
         return parent::getCacheDir();

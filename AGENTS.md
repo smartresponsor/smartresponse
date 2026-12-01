@@ -1,5 +1,9 @@
 # AGENTS.md
 
+# Ubuntu Gold Host lifecycle (mandatory context)
+
+Before Host or dependency work, read [docs/architecture/ubuntu-host-lifecycle.adoc](docs/architecture/ubuntu-host-lifecycle.adoc). Develop directly in canonical Ubuntu repositories and serve App at `127.0.0.1:8000` using local Composer path symlinks. For unreconciled dependencies, preserve historical Windows changes, branches and untracked source through semantic GitHub consolidation before updating and fixing the canonical Ubuntu checkout. Worktrees/release candidates are for production preparation, not routine development. Production uses pinned installed bundles, immutable releases, a stable Nginx current pointer and the planned immutable dependency store; never share mutable vendor or development paths with production.
+
 # App Runtime And Host Navigation Canon
 
 - Canonical runtime locks: prod uses `config/kernel/runtime_scope.prod.lock.php`; dev/test use `config/kernel/runtime_scope.lock.php`.
