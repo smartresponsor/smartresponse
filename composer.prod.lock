@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4522dbbca912b63ca5a107d0938f6fb7",
+    "content-hash": "296f8accf6f31228c02666cf84021115",
     "packages": [
         {
             "name": "accessing/access",
@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/accessing.git",
-                "reference": "ac8cbf15aa414530eba034270b02eb2f2d356a36"
+                "reference": "2f70ddc25fbc1f3ea4ee2b5dbde41404db541b04"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/ac8cbf15aa414530eba034270b02eb2f2d356a36",
-                "reference": "ac8cbf15aa414530eba034270b02eb2f2d356a36",
+                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/2f70ddc25fbc1f3ea4ee2b5dbde41404db541b04",
+                "reference": "2f70ddc25fbc1f3ea4ee2b5dbde41404db541b04",
                 "shasum": ""
             },
             "require": {
@@ -174,7 +174,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Accessing process app",
-            "time": "2026-12-01T18:55:20+00:00"
+            "time": "2026-12-02T02:47:29+00:00"
         },
         {
             "name": "addressing/address",
@@ -5365,12 +5365,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/interfacing.git",
-                "reference": "aeb11b0f5bd32808237be59df831092c116c4697"
+                "reference": "0177bc60d15ce073b916ec232da549782bf6607d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/interfacing/zipball/aeb11b0f5bd32808237be59df831092c116c4697",
-                "reference": "aeb11b0f5bd32808237be59df831092c116c4697",
+                "url": "https://api.github.com/repos/smartresponsor/interfacing/zipball/0177bc60d15ce073b916ec232da549782bf6607d",
+                "reference": "0177bc60d15ce073b916ec232da549782bf6607d",
                 "shasum": ""
             },
             "require": {
@@ -5515,7 +5515,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Interfacing Symfony package bundle",
-            "time": "2026-11-28T07:09:49+00:00"
+            "time": "2026-12-02T02:47:20+00:00"
         },
         {
             "name": "jean85/pretty-package-versions",
@@ -7101,12 +7101,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/navigating.git",
-                "reference": "1f4ce7df60ebb50b017d7d10f132f93fcdb9b126"
+                "reference": "a24d00721cf45b731a53de94467faae7a7799935"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/navigating/zipball/1f4ce7df60ebb50b017d7d10f132f93fcdb9b126",
-                "reference": "1f4ce7df60ebb50b017d7d10f132f93fcdb9b126",
+                "url": "https://api.github.com/repos/smartresponsor/navigating/zipball/a24d00721cf45b731a53de94467faae7a7799935",
+                "reference": "a24d00721cf45b731a53de94467faae7a7799935",
                 "shasum": ""
             },
             "require": {
@@ -7265,7 +7265,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Navigating process app",
-            "time": "2026-10-12T04:22:58+00:00"
+            "time": "2026-12-02T02:47:26+00:00"
         },
         {
             "name": "nelmio/api-doc-bundle",

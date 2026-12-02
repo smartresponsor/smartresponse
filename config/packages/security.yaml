@@ -36,7 +36,7 @@ security:
             security: false
 
         public_auth:
-            pattern: ^/(access|register|signup|recover|forgot-password|reset-password|login|verify)(?:/|$)
+            pattern: ^/(?!access/(?:signout|switch)$)(access|register|signup|recover|forgot-password|reset-password|login|verify)(?:/|$)
             security: false
 
         public_catalog_read:
@@ -45,16 +45,13 @@ security:
             security: false
 
         main:
-            pattern: ^/(?!(access|register|signup|recover|forgot-password|reset-password|login|verify)(?:/|$))
+            pattern: ^/
             lazy: true
             provider: accessing_account_provider
             custom_authenticators:
                 - App\Accessing\Authenticator\AccessProgrammaticAuthenticator
                 - App\Accessing\Authenticator\AccessBearerAuthenticator
             entry_point: App\Accessing\Authenticator\AccessAuthenticationEntryPoint
-            logout:
-                path: /sign-out
-                target: access.signin
             switch_user:
                 parameter: _switch_user
                 role: ROLE_ALLOWED_TO_SWITCH
@@ -70,6 +67,8 @@ security:
         - { path: ^/$, roles: PUBLIC_ACCESS }
         - { path: ^/health$, roles: PUBLIC_ACCESS }
         - { path: ^/ready$, roles: PUBLIC_ACCESS }
+        - { path: '^/(?:access/signout|sign-out)$', roles: PUBLIC_ACCESS }
+        - { path: '^/access/switch$', roles: ROLE_USER }
         - { path: ^/access, roles: PUBLIC_ACCESS }
         - { path: '^/accessing/(signin|signup|login|recover|forgot-password|reset-password|verify)(?:/|$)', roles: PUBLIC_ACCESS }
         - { path: ^/register, roles: PUBLIC_ACCESS }
