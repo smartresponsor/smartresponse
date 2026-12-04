@@ -269,7 +269,7 @@
     "resolving/resolve": "dev-master",
     "facting/fact": "dev-master#0500538beaea2ba19f227fcba6b1b4b746478789",
     "failing/failure": "dev-master",
-    "interfacing/interface": "dev-master#120b780dcea9feaf3f5d2b275c77c32187e758d6",
+    "interfacing/interface": "dev-master#d78a07d0179c7c866b9b9cb078f9a7c6814a9ceb",
     "localizing/locale": "dev-master",
     "locating/location": "dev-master#968d2c87a85e0990bd2458f75adb831b971f1da4",
     "managing/manage": "dev-master#eb1f7994897d36e028bc7a9176ee6c70c653ccf7",
