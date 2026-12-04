@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "296f8accf6f31228c02666cf84021115",
+    "content-hash": "e1cc42410d2db8e06a87dd7b8636bd88",
     "packages": [
         {
             "name": "accessing/access",
@@ -5365,12 +5365,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/interfacing.git",
-                "reference": "0177bc60d15ce073b916ec232da549782bf6607d"
+                "reference": "120b780dcea9feaf3f5d2b275c77c32187e758d6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/interfacing/zipball/0177bc60d15ce073b916ec232da549782bf6607d",
-                "reference": "0177bc60d15ce073b916ec232da549782bf6607d",
+                "url": "https://api.github.com/repos/smartresponsor/interfacing/zipball/120b780dcea9feaf3f5d2b275c77c32187e758d6",
+                "reference": "120b780dcea9feaf3f5d2b275c77c32187e758d6",
                 "shasum": ""
             },
             "require": {
@@ -5515,7 +5515,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Interfacing Symfony package bundle",
-            "time": "2026-12-02T02:47:20+00:00"
+            "time": "2026-12-04T03:27:48+00:00"
         },
         {
             "name": "jean85/pretty-package-versions",
