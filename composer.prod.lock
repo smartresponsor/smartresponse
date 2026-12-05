@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7b9c80e2105571cff524b643fa6b092c",
+    "content-hash": "bdf2c605872a580c0846733f5721bdac",
     "packages": [
         {
             "name": "accessing/access",
@@ -8488,12 +8488,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/ordering.git",
-                "reference": "e9c3164ea6c53102f00f5a0da631cb7550f04f76"
+                "reference": "daaedaa59bc732a6bbcc3e688c6dc167a38751f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/ordering/zipball/e9c3164ea6c53102f00f5a0da631cb7550f04f76",
-                "reference": "e9c3164ea6c53102f00f5a0da631cb7550f04f76",
+                "url": "https://api.github.com/repos/smartresponsor/ordering/zipball/daaedaa59bc732a6bbcc3e688c6dc167a38751f3",
+                "reference": "daaedaa59bc732a6bbcc3e688c6dc167a38751f3",
                 "shasum": ""
             },
             "require": {
@@ -8514,6 +8514,7 @@
                 "interfacing/interface": "dev-master",
                 "objecting/object": "dev-master",
                 "php": "^8.4",
+                "pricing/price": "dev-master",
                 "psr/simple-cache": "^3.0",
                 "sentry/sentry-symfony": "^5.7",
                 "symfony/asset": "^8.1",
@@ -8621,7 +8622,7 @@
                 "proprietary"
             ],
             "description": "Symfony ordering component for order lifecycle, pricing, fulfillment, refunds, and operational processing.",
-            "time": "2026-12-01T05:45:31+00:00"
+            "time": "2026-12-05T18:01:09+00:00"
         },
         {
             "name": "paging/page",
