@@ -17,6 +17,7 @@ use App\Ordering\Event\Domain\Order\OrderPaidEvent;
 use App\Ordering\Event\Domain\Order\OrderPlacedEvent;
 use App\Ordering\Event\Domain\Order\OrderRefundCompletedEvent;
 use App\Ordering\Event\Domain\Order\OrderShippedEvent;
+use App\Ordering\RepositoryInterface\Order\OutboxRepositoryInterface;
 use App\Ordering\Service\Outbox\OutboxProcessor;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
@@ -72,18 +73,14 @@ final class OrderFactSubscriberTest extends TestCase
             ['orderId' => $order->slug()],
         );
 
-        $outboxRepository = $this->createMock(EntityRepository::class);
-        $outboxRepository->method('findBy')->willReturn([$outboxMessage]);
+        $outboxRepository = $this->createMock(OutboxRepositoryInterface::class);
+        $outboxRepository->expects(self::once())->method('pullPending')->with(100)->willReturn([$outboxMessage]);
 
         $orderRepository = $this->createMock(EntityRepository::class);
         $orderRepository->method('findOneBy')->willReturn($order);
 
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->willReturnCallback(
-            static fn (string $class): EntityRepository => OrderOutboxMessageEntity::class === $class
-                ? $outboxRepository
-                : $orderRepository,
-        );
+        $entityManager->expects(self::once())->method('getRepository')->with(OrderEntity::class)->willReturn($orderRepository);
         $entityManager->expects(self::once())->method('flush');
 
         $factCommitter = $this->createMock(FactSubjectCommitterInterface::class);
@@ -109,7 +106,7 @@ final class OrderFactSubscriberTest extends TestCase
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new OrderFactSubscriber($entityManager, $factCommitter));
 
-        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher))->process());
+        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher, $outboxRepository))->process());
         self::assertTrue($outboxMessage->isDispatched());
     }
 
@@ -128,18 +125,14 @@ final class OrderFactSubscriberTest extends TestCase
             ],
         );
 
-        $outboxRepository = $this->createMock(EntityRepository::class);
-        $outboxRepository->method('findBy')->willReturn([$outboxMessage]);
+        $outboxRepository = $this->createMock(OutboxRepositoryInterface::class);
+        $outboxRepository->expects(self::once())->method('pullPending')->with(100)->willReturn([$outboxMessage]);
 
         $orderRepository = $this->createMock(EntityRepository::class);
         $orderRepository->method('findOneBy')->willReturn($order);
 
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->willReturnCallback(
-            static fn (string $class): EntityRepository => OrderOutboxMessageEntity::class === $class
-                ? $outboxRepository
-                : $orderRepository,
-        );
+        $entityManager->expects(self::once())->method('getRepository')->with(OrderEntity::class)->willReturn($orderRepository);
         $entityManager->expects(self::once())->method('flush');
 
         $factCommitter = $this->createMock(FactSubjectCommitterInterface::class);
@@ -165,7 +158,7 @@ final class OrderFactSubscriberTest extends TestCase
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new OrderFactSubscriber($entityManager, $factCommitter));
 
-        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher))->process());
+        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher, $outboxRepository))->process());
         self::assertTrue($outboxMessage->isDispatched());
     }
 
@@ -184,18 +177,14 @@ final class OrderFactSubscriberTest extends TestCase
             ],
         );
 
-        $outboxRepository = $this->createMock(EntityRepository::class);
-        $outboxRepository->method('findBy')->willReturn([$outboxMessage]);
+        $outboxRepository = $this->createMock(OutboxRepositoryInterface::class);
+        $outboxRepository->expects(self::once())->method('pullPending')->with(100)->willReturn([$outboxMessage]);
 
         $orderRepository = $this->createMock(EntityRepository::class);
         $orderRepository->method('findOneBy')->willReturn($order);
 
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->willReturnCallback(
-            static fn (string $class): EntityRepository => OrderOutboxMessageEntity::class === $class
-                ? $outboxRepository
-                : $orderRepository,
-        );
+        $entityManager->expects(self::once())->method('getRepository')->with(OrderEntity::class)->willReturn($orderRepository);
         $entityManager->expects(self::once())->method('flush');
 
         $factCommitter = $this->createMock(FactSubjectCommitterInterface::class);
@@ -221,7 +210,7 @@ final class OrderFactSubscriberTest extends TestCase
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new OrderFactSubscriber($entityManager, $factCommitter));
 
-        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher))->process());
+        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher, $outboxRepository))->process());
         self::assertTrue($outboxMessage->isDispatched());
     }
 
@@ -241,18 +230,14 @@ final class OrderFactSubscriberTest extends TestCase
             ],
         );
 
-        $outboxRepository = $this->createMock(EntityRepository::class);
-        $outboxRepository->method('findBy')->willReturn([$outboxMessage]);
+        $outboxRepository = $this->createMock(OutboxRepositoryInterface::class);
+        $outboxRepository->expects(self::once())->method('pullPending')->with(100)->willReturn([$outboxMessage]);
 
         $orderRepository = $this->createMock(EntityRepository::class);
         $orderRepository->method('findOneBy')->willReturn($order);
 
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->willReturnCallback(
-            static fn (string $class): EntityRepository => OrderOutboxMessageEntity::class === $class
-                ? $outboxRepository
-                : $orderRepository,
-        );
+        $entityManager->expects(self::once())->method('getRepository')->with(OrderEntity::class)->willReturn($orderRepository);
         $entityManager->expects(self::once())->method('flush');
 
         $factCommitter = $this->createMock(FactSubjectCommitterInterface::class);
@@ -280,7 +265,7 @@ final class OrderFactSubscriberTest extends TestCase
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new OrderFactSubscriber($entityManager, $factCommitter));
 
-        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher))->process());
+        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher, $outboxRepository))->process());
         self::assertTrue($outboxMessage->isDispatched());
     }
 
@@ -303,18 +288,14 @@ final class OrderFactSubscriberTest extends TestCase
             ],
         );
 
-        $outboxRepository = $this->createMock(EntityRepository::class);
-        $outboxRepository->method('findBy')->willReturn([$outboxMessage]);
+        $outboxRepository = $this->createMock(OutboxRepositoryInterface::class);
+        $outboxRepository->expects(self::once())->method('pullPending')->with(100)->willReturn([$outboxMessage]);
 
         $orderRepository = $this->createMock(EntityRepository::class);
         $orderRepository->method('findOneBy')->willReturn($order);
 
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->willReturnCallback(
-            static fn (string $class): EntityRepository => OrderOutboxMessageEntity::class === $class
-                ? $outboxRepository
-                : $orderRepository,
-        );
+        $entityManager->expects(self::once())->method('getRepository')->with(OrderEntity::class)->willReturn($orderRepository);
         $entityManager->expects(self::once())->method('flush');
 
         $factCommitter = $this->createMock(FactSubjectCommitterInterface::class);
@@ -343,7 +324,7 @@ final class OrderFactSubscriberTest extends TestCase
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new OrderFactSubscriber($entityManager, $factCommitter));
 
-        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher))->process());
+        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher, $outboxRepository))->process());
         self::assertTrue($outboxMessage->isDispatched());
     }
 
@@ -362,18 +343,14 @@ final class OrderFactSubscriberTest extends TestCase
             ],
         );
 
-        $outboxRepository = $this->createMock(EntityRepository::class);
-        $outboxRepository->method('findBy')->willReturn([$outboxMessage]);
+        $outboxRepository = $this->createMock(OutboxRepositoryInterface::class);
+        $outboxRepository->expects(self::once())->method('pullPending')->with(100)->willReturn([$outboxMessage]);
 
         $orderRepository = $this->createMock(EntityRepository::class);
         $orderRepository->method('findOneBy')->willReturn($order);
 
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->willReturnCallback(
-            static fn (string $class): EntityRepository => OrderOutboxMessageEntity::class === $class
-                ? $outboxRepository
-                : $orderRepository,
-        );
+        $entityManager->expects(self::once())->method('getRepository')->with(OrderEntity::class)->willReturn($orderRepository);
         $entityManager->expects(self::once())->method('flush');
 
         $factCommitter = $this->createMock(FactSubjectCommitterInterface::class);
@@ -400,7 +377,7 @@ final class OrderFactSubscriberTest extends TestCase
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new OrderFactSubscriber($entityManager, $factCommitter));
 
-        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher))->process());
+        self::assertSame(1, (new OutboxProcessor($entityManager, $dispatcher, $outboxRepository))->process());
         self::assertTrue($outboxMessage->isDispatched());
     }
 
