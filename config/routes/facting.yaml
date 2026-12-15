@@ -1,3 +1,10 @@
 facting_routes:
   resource: '../../vendor/facting/fact/src/Controller/'
   type: attribute
+
+# Host keeps the existing Cataloging /metrics scrape contract. Facting's
+# standalone /metrics remains unchanged; in Host, use the existing admin scope.
+metrics_prometheus:
+  path: /fact/metrics
+  controller: App\Facting\Controller\Metric\FactMetricsController::metrics
+  methods: [GET]
