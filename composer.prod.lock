@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "09381c30c4d0e9217d9f9fe435ffd87b",
+    "content-hash": "5ee02dd8291ff78bdf29577a378219d8",
     "packages": [
         {
             "name": "accessing/access",
@@ -12,13 +12,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/accessing.git",
-                "reference": "2f70ddc25fbc1f3ea4ee2b5dbde41404db541b04"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/2f70ddc25fbc1f3ea4ee2b5dbde41404db541b04",
-                "reference": "2f70ddc25fbc1f3ea4ee2b5dbde41404db541b04",
-                "shasum": ""
+                "reference": "8cd6cb1686d53565e07a3a832ba2e763dc0ed160"
             },
             "require": {
                 "collectioning/collection": "dev-master",
@@ -174,7 +168,13 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Accessing process app",
-            "time": "2026-12-02T02:47:29+00:00"
+            "time": "2026-12-15T04:22:22+00:00",
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/smartresponsor/accessing/zipball/8cd6cb1686d53565e07a3a832ba2e763dc0ed160",
+                "reference": "8cd6cb1686d53565e07a3a832ba2e763dc0ed160",
+                "shasum": ""
+            }
         },
         {
             "name": "addressing/address",
@@ -1914,13 +1914,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:smartresponsor/cataloging.git",
-                "reference": "3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/smartresponsor/cataloging/zipball/3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf",
-                "reference": "3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf",
-                "shasum": ""
+                "reference": "123ab6bdc630f098f70ecc6568ce6696b6aa71ed"
             },
             "require": {
                 "administering/administration": "dev-master",
@@ -1972,38 +1966,38 @@
                     "App\\Cataloging\\": "src/"
                 },
                 "files": [
-                    "src/EventInterface/CategoryWorkflowTransitionedInterface.php",
-                    "src/EventInterface/SyndicationDeliveryRecordedInterface.php",
-                    "src/EventInterface/SyndicationDestinationGovernanceSummaryBuiltInterface.php",
-                    "src/EventInterface/SyndicationDestinationHistoryBuiltInterface.php",
-                    "src/EventInterface/SyndicationDestinationRegisteredInterface.php",
-                    "src/Event/CategoryWorkflowTransitioned.php",
-                    "src/Event/SyndicationDeliveryRecorded.php",
-                    "src/Event/SyndicationDestinationGovernanceSummaryBuilt.php",
-                    "src/Event/SyndicationDestinationHistoryBuilt.php",
-                    "src/Event/SyndicationDestinationRegistered.php",
-                    "src/Exception/CategoryLinkConflict.php",
-                    "src/Exception/TaxonomyConflict.php",
-                    "src/ValueObject/CategoryAccessAssignmentRequest.php",
-                    "src/ValueObject/CategoryAccessAssignmentSelection.php",
-                    "src/ValueObject/CategoryLinkRequest.php"
+                    "src/EventInterface/CatalogCategoryWorkflowEntityTransitionedInterface.php",
+                    "src/EventInterface/CatalogSyndicationDeliveryRecordedInterface.php",
+                    "src/EventInterface/CatalogSyndicationDestinationGovernanceSummaryBuiltInterface.php",
+                    "src/EventInterface/CatalogSyndicationDestinationHistoryBuiltInterface.php",
+                    "src/EventInterface/CatalogSyndicationDestinationRegisteredInterface.php",
+                    "src/Event/CatalogCategoryWorkflowEntityTransitioned.php",
+                    "src/Event/CatalogSyndicationDeliveryRecorded.php",
+                    "src/Event/CatalogSyndicationDestinationGovernanceSummaryBuilt.php",
+                    "src/Event/CatalogSyndicationDestinationHistoryBuilt.php",
+                    "src/Event/CatalogSyndicationDestinationRegistered.php",
+                    "src/Exception/CatalogCategoryLinkEntityConflict.php",
+                    "src/Exception/CatalogTaxonomyConflict.php",
+                    "src/ValueObject/CatalogCategoryAccessAssignmentEntityRequest.php",
+                    "src/ValueObject/CatalogCategoryAccessAssignmentEntitySelection.php",
+                    "src/ValueObject/CatalogCategoryLinkEntityRequest.php"
                 ],
                 "exclude-from-classmap": [
-                    "src/Event/CategoryWorkflowTransitioned.php",
-                    "src/Event/SyndicationDeliveryRecorded.php",
-                    "src/Event/SyndicationDestinationGovernanceSummaryBuilt.php",
-                    "src/Event/SyndicationDestinationHistoryBuilt.php",
-                    "src/Event/SyndicationDestinationRegistered.php",
-                    "src/EventInterface/CategoryWorkflowTransitionedInterface.php",
-                    "src/EventInterface/SyndicationDeliveryRecordedInterface.php",
-                    "src/EventInterface/SyndicationDestinationGovernanceSummaryBuiltInterface.php",
-                    "src/EventInterface/SyndicationDestinationHistoryBuiltInterface.php",
-                    "src/EventInterface/SyndicationDestinationRegisteredInterface.php",
-                    "src/Exception/CategoryLinkConflict.php",
-                    "src/Exception/TaxonomyConflict.php",
-                    "src/ValueObject/CategoryAccessAssignmentRequest.php",
-                    "src/ValueObject/CategoryAccessAssignmentSelection.php",
-                    "src/ValueObject/CategoryLinkRequest.php"
+                    "src/Event/CatalogCategoryWorkflowEntityTransitioned.php",
+                    "src/Event/CatalogSyndicationDeliveryRecorded.php",
+                    "src/Event/CatalogSyndicationDestinationGovernanceSummaryBuilt.php",
+                    "src/Event/CatalogSyndicationDestinationHistoryBuilt.php",
+                    "src/Event/CatalogSyndicationDestinationRegistered.php",
+                    "src/EventInterface/CatalogCategoryWorkflowEntityTransitionedInterface.php",
+                    "src/EventInterface/CatalogSyndicationDeliveryRecordedInterface.php",
+                    "src/EventInterface/CatalogSyndicationDestinationGovernanceSummaryBuiltInterface.php",
+                    "src/EventInterface/CatalogSyndicationDestinationHistoryBuiltInterface.php",
+                    "src/EventInterface/CatalogSyndicationDestinationRegisteredInterface.php",
+                    "src/Exception/CatalogCategoryLinkEntityConflict.php",
+                    "src/Exception/CatalogTaxonomyConflict.php",
+                    "src/ValueObject/CatalogCategoryAccessAssignmentEntityRequest.php",
+                    "src/ValueObject/CatalogCategoryAccessAssignmentEntitySelection.php",
+                    "src/ValueObject/CatalogCategoryLinkEntityRequest.php"
                 ]
             },
             "autoload-dev": {
@@ -2200,7 +2194,13 @@
                 }
             ],
             "description": "Cataloging processing app",
-            "time": "2026-11-28T17:45:27+00:00"
+            "time": "2026-12-15T03:24:16+00:00",
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/smartresponsor/cataloging/zipball/123ab6bdc630f098f70ecc6568ce6696b6aa71ed",
+                "reference": "123ab6bdc630f098f70ecc6568ce6696b6aa71ed",
+                "shasum": ""
+            }
         },
         {
             "name": "collectioning/collection",
