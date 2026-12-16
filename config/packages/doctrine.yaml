@@ -239,5 +239,5 @@ when@dev:
                         Notifying:
                             is_bundle: false
                             type: attribute
-                            dir: '%kernel.project_dir%/../Notifying/src/Entity'
+                            dir: '%kernel.project_dir%/vendor/notifying/notification/src/Entity'
                             prefix: 'App\Notifying\Entity'
